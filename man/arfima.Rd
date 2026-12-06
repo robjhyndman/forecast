@@ -20,7 +20,9 @@ arfima(
 \item{y}{a numeric vector or univariate time series of class \code{ts}}
 
 \item{drange}{Allowable values of d to be considered. Default of
-\code{c(0, 0.5)} ensures a stationary model is returned.}
+\code{c(0, 0.5)} ensures a stationary model is returned. If the estimated AR
+part is not stationary, the stationary ARMA model selected by
+\code{\link[=auto.arima]{auto.arima()}} is returned instead, with a warning.}
 
 \item{estim}{If \code{estim = "ls"}, then the ARMA parameters are calculated
 using the Haslett-Raftery algorithm. If \code{estim = "mle"}, then the ARMA

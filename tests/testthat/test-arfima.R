@@ -60,3 +60,16 @@ test_that("forecast.fracdiff() checks h", {
     forecast(fit, h = c(1, 2))
   })
 })
+
+test_that("arfima() returns a stationary AR part (#1347)", {
+  set.seed(84)
+  x <- cumsum(rnorm(50, 0.02, 0.1))
+  for (estim in c("mle", "ls")) {
+    expect_warning(
+      fit <- arfima(x, estim = estim),
+      "AR part is not stationary"
+    )
+    expect_gt(min(Mod(polyroot(c(1, -fit$ar)))), 1)
+    expect_no_error(simulate(fit, nsim = 10, future = TRUE))
+  }
+})

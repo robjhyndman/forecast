@@ -77,7 +77,9 @@ unfracdiff <- function(x, y, n, h, d) {
 #'
 #' @inheritParams Arima
 #' @param drange Allowable values of d to be considered. Default of
-#' `c(0, 0.5)` ensures a stationary model is returned.
+#' `c(0, 0.5)` ensures a stationary model is returned. If the estimated AR
+#' part is not stationary, the stationary ARMA model selected by
+#' [auto.arima()] is returned instead, with a warning.
 #' @param estim If `estim = "ls"`, then the ARMA parameters are calculated
 #' using the Haslett-Raftery algorithm. If `estim = "mle"`, then the ARMA
 #' parameters are calculated using full MLE via the [stats::arima()] function.
@@ -162,7 +164,7 @@ arfima <- function(
     # Choose p and q
     d <- fit$d
     y <- fracdiff::diffseries(xx, d = d)
-    fit <- auto.arima(
+    armafit <- fit <- auto.arima(
       y,
       max.P = 0,
       max.Q = 0,
@@ -183,6 +185,7 @@ arfima <- function(
     )
 
     # Refine parameters with MLE
+    mle.failed <- FALSE
     if (estim == "mle") {
       y <- fracdiff::diffseries(xx, d = fit$d)
       p <- length(fit$ar)
@@ -192,7 +195,7 @@ arfima <- function(
         order = c(p, 0, q),
         include.mean = FALSE,
         xreg = xreg
-      ))
+      ), silent = TRUE)
       if (inherits(fit2, "try-error")) {
         fit2 <- try(Arima(
           y,
@@ -200,7 +203,7 @@ arfima <- function(
           include.mean = FALSE,
           method = "ML",
           xreg = xreg
-        ))
+        ), silent = TRUE)
       }
       if (!inherits(fit2, "try-error")) {
         if (p > 0) {
@@ -211,8 +214,29 @@ arfima <- function(
         }
         fit$residuals <- fit2$residuals
       } else {
-        warning("MLE estimation failed, returning LS estimates.")
+        mle.failed <- TRUE
       }
+    }
+
+    # Neither fracdiff() nor the MLE failure fallback constrains the AR part
+    # to be stationary. If it is not, return the stationary ARMA model
+    # selected by auto.arima() along with the d used to select it.
+    if (length(fit$ar) > 0L && min(Mod(polyroot(c(1, -fit$ar)))) <= 1) {
+      warning(
+        "Estimated AR part is not stationary, ",
+        "returning the ARMA model selected by `auto.arima()` with d = ",
+        format(d, digits = 3),
+        "."
+      )
+      p <- armafit$arma[1]
+      q <- armafit$arma[2]
+      fit$d <- d
+      fit$ar <- armafit$coef[seq_len(p)]
+      fit$ma <- -armafit$coef[p + seq_len(q)]
+      fit$sigma <- sqrt(armafit$sigma2)
+      fit$residuals <- armafit$residuals
+    } else if (mle.failed) {
+      warning("MLE estimation failed, returning LS estimates.")
     }
   }
 
