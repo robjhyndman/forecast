@@ -85,7 +85,9 @@ Raftery (1989) algorithm to estimate the parameters including d.</p>
 
 <dt id="arg-drange">drange<a class="anchor" aria-label="anchor" href="#arg-drange"></a></dt>
 <dd><p>Allowable values of d to be considered. Default of
-<code>c(0, 0.5)</code> ensures a stationary model is returned.</p></dd>
+<code>c(0, 0.5)</code> ensures a stationary model is returned. If the estimated AR
+part is not stationary, the stationary ARMA model selected by
+<code><a href="auto.arima.html">auto.arima()</a></code> is returned instead, with a warning.</p></dd>
 
 
 <dt id="arg-estim">estim<a class="anchor" aria-label="anchor" href="#arg-estim"></a></dt>

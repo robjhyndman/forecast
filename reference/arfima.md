@@ -29,7 +29,10 @@ arfima(
 - drange:
 
   Allowable values of d to be considered. Default of `c(0, 0.5)` ensures
-  a stationary model is returned.
+  a stationary model is returned. If the estimated AR part is not
+  stationary, the stationary ARMA model selected by
+  [`auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.md)
+  is returned instead, with a warning.
 
 - estim:
 

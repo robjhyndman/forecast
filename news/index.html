@@ -73,6 +73,8 @@
 <li>
 <code><a href="../reference/arfima.html">arfima()</a></code>, <code><a href="../reference/stlm.html">stlm()</a></code>, <code><a href="../reference/theta_model.html">theta_model()</a></code> and <code><a href="../reference/tslm.html">tslm()</a></code> no longer return all-<code>NA</code> fitted values when <code>biasadj = TRUE</code> and some residuals are missing.</li>
 <li>
+<code><a href="../reference/arfima.html">arfima()</a></code> no longer returns a non-stationary AR part, which <code><a href="https://rdrr.io/r/stats/simulate.html" class="external-link">simulate()</a></code> could not handle. If the estimated AR part is not stationary, it now returns the stationary ARMA model selected by <code><a href="../reference/auto.arima.html">auto.arima()</a></code>, with a warning (<a href="https://github.com/sinafala" class="external-link">@sinafala</a>, <a href="https://github.com/robjhyndman/forecast/issues/1347" class="external-link">#1347</a>).</li>
+<li>
 <code><a href="../reference/Arima.html">Arima()</a></code>, <code><a href="../reference/ses.html">holt()</a></code>, <code><a href="../reference/ses.html">hw()</a></code>, <code><a href="../reference/modelAR.html">modelAR()</a></code>, <code><a href="../reference/nnetar.html">nnetar()</a></code> and <code><a href="../reference/forecast.theta_model.html">thetaf()</a></code> no longer error when the series is supplied via the deprecated <code>x</code> argument.</li>
 <li>
 <code><a href="../reference/auto.arima.html">auto.arima()</a></code> now gives an informative error when all data are missing.</li>

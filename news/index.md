@@ -74,6 +74,14 @@
   and [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
   no longer return all-`NA` fitted values when `biasadj = TRUE` and some
   residuals are missing.
+- [`arfima()`](https://pkg.robjhyndman.com/forecast/reference/arfima.md)
+  no longer returns a non-stationary AR part, which
+  [`simulate()`](https://rdrr.io/r/stats/simulate.html) could not
+  handle. If the estimated AR part is not stationary, it now returns the
+  stationary ARMA model selected by
+  [`auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.md),
+  with a warning ([@sinafala](https://github.com/sinafala),
+  [\#1347](https://github.com/robjhyndman/forecast/issues/1347)).
 - [`Arima()`](https://pkg.robjhyndman.com/forecast/reference/Arima.md),
   [`holt()`](https://pkg.robjhyndman.com/forecast/reference/ses.md),
   [`hw()`](https://pkg.robjhyndman.com/forecast/reference/ses.md),
