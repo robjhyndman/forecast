@@ -145,13 +145,15 @@ auto.arima <- function(
   }
 
   # Trim leading NAs and find length of non-missing data
-  orig.x <- x
   missing <- is.na(x)
   firstnonmiss <- head(which(!missing), 1)
   serieslength <- sum(!missing)
 
-  # Trim initial missing values
-  x <- subset(x, start = firstnonmiss)
+  if (firstnonmiss > 1L) {
+    x <- subset(x, start = firstnonmiss)
+  }
+  # Store the series as fitted, so drift and residuals align with it
+  orig.x <- x
   if (!is.null(xreg)) {
     if (!is.numeric(xreg)) {
       stop("`xreg` must be a numeric matrix or a numeric vector.")
