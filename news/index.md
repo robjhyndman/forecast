@@ -94,6 +94,11 @@
 - [`auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.md)
   now gives an informative error when all data are missing.
 - [`auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.md)
+  now stores the series without leading missing values, as fitted.
+  Previously drift forecasts were shifted by the number of leading
+  `NA`s, constant series forecast `NA`, and refitting with
+  `Arima(model = )` failed.
+- [`auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.md)
   parallel model search (`stepwise = FALSE`) now works on Windows
   ([\#1187](https://github.com/robjhyndman/forecast/issues/1187)).
 - [`auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.md)

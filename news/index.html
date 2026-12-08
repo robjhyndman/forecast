@@ -79,6 +79,8 @@
 <li>
 <code><a href="../reference/auto.arima.html">auto.arima()</a></code> now gives an informative error when all data are missing.</li>
 <li>
+<code><a href="../reference/auto.arima.html">auto.arima()</a></code> now stores the series without leading missing values, as fitted. Previously drift forecasts were shifted by the number of leading <code>NA</code>s, constant series forecast <code>NA</code>, and refitting with <code>Arima(model = )</code> failed.</li>
+<li>
 <code><a href="../reference/auto.arima.html">auto.arima()</a></code> parallel model search (<code>stepwise = FALSE</code>) now works on Windows (<a href="https://github.com/robjhyndman/forecast/issues/1187" class="external-link">#1187</a>).</li>
 <li>
 <code><a href="../reference/auto.arima.html">auto.arima()</a></code> now truncates <code>xreg</code> together with the series when <code>approximation = TRUE</code> and <code>truncate</code> is set, so model selection no longer fails.</li>
