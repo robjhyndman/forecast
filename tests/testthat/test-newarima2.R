@@ -86,7 +86,7 @@ test_that("auto.arima() handles leading missing values with drift", {
   y_na <- ts(c(rep(NA, 20), y))
   fit <- auto.arima(y, d = 1, stepwise = FALSE)
   fit_na <- auto.arima(y_na, d = 1, stepwise = FALSE)
-  expect_true("drift" %in% names(coef(fit_na)))
+  expect_contains(names(coef(fit_na)), "drift")
   # Leading NAs must not shift the drift term of the forecasts
   expect_equal(
     as.numeric(forecast(fit_na, h = 5)$mean),

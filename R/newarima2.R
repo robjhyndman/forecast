@@ -149,9 +149,10 @@ auto.arima <- function(
   firstnonmiss <- head(which(!missing), 1)
   serieslength <- sum(!missing)
 
-  # Trim initial missing values. The trimmed series is the data the model is
-  # fitted to, so it is also what is stored (drift and residuals align with it).
-  x <- subset(x, start = firstnonmiss)
+  if (firstnonmiss > 1L) {
+    x <- subset(x, start = firstnonmiss)
+  }
+  # Store the series as fitted, so drift and residuals align with it
   orig.x <- x
   if (!is.null(xreg)) {
     if (!is.numeric(xreg)) {
