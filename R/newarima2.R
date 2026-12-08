@@ -146,7 +146,7 @@ auto.arima <- function(
 
   # Trim leading NAs and find length of non-missing data
   missing <- is.na(x)
-  firstnonmiss <- head(which(!missing), 1)
+  firstnonmiss <- which(!missing)[1L]
   serieslength <- sum(!missing)
 
   if (firstnonmiss > 1L) {
