@@ -241,7 +241,7 @@ fourier <- function(x, K, h = NULL) {
   if (is.null(h)) {
     ...fourier(x, K, seq_len(NROW(x)))
   } else {
-    ...fourier(x, K, NROW(x) + (1:h))
+    ...fourier(x, K, NROW(x) + seq_len(h))
   }
 }
 
@@ -249,7 +249,7 @@ fourier <- function(x, K, h = NULL) {
 #' @export
 fourierf <- function(x, K, h) {
   .Deprecated("fourier")
-  ...fourier(x, K, length(x) + (1:h))
+  ...fourier(x, K, length(x) + seq_len(h))
 }
 
 # Function to do the work.

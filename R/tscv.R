@@ -124,7 +124,7 @@ tsCV <- function(
   if (h == 1) {
     return(e[, 1L])
   } else {
-    colnames(e) <- paste0("h=", 1:h)
+    colnames(e) <- paste0("h=", seq_len(h))
     return(e)
   }
 }

@@ -210,7 +210,7 @@ dshw <- function(
   e <- msts(e, c(period1, period2))
   if (armethod) {
     yhat <- yhat + phi * c(0, e[-n])
-    fcast <- fcast + phi^(1:h) * e[n]
+    fcast <- fcast + phi^seq_len(h) * e[n]
     e <- y - yhat
   }
   mse <- mean(e^2)

@@ -42,7 +42,7 @@ unfracdiff <- function(x, y, n, h, d) {
   b <- numeric(n)
   xnew <- LHS <- numeric(h)
   RHS <- cumsum(y)
-  bs <- cumsum(bin.c[1:h])
+  bs <- cumsum(bin.c[seq_len(h)])
   b <- bin.c[(1:n) + 1]
   xnew[1] <- RHS[1] <- y[1] - sum(b * rev(x))
   if (h > 1) {
