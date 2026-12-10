@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">forecast</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">9.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">9.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,6 +49,11 @@
       <small>Source: <a href="https://github.com/robjhyndman/forecast/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="forecast-development-version">forecast (development version)<a class="anchor" aria-label="anchor" href="#forecast-development-version"></a></h2>
+<ul><li>
+<code><a href="../reference/forecast.Arima.html">forecast.fracdiff()</a></code> now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="9.1.0" id="forecast-910">forecast 9.1.0<a class="anchor" aria-label="anchor" href="#forecast-910"></a></h2>
 <div class="section level3">
@@ -152,8 +157,6 @@
 <code><a href="../reference/forecast.ets.html">forecast.ets()</a></code> now uses the supplied <code>innov</code> matrix when <code>simulate = TRUE</code> instead of silently ignoring it.</li>
 <li>
 <code><a href="../reference/forecast.ets.html">forecast.ets()</a></code> now gives the intended error message when forecasting fails for a multiplicative trend model.</li>
-<li>
-<code><a href="../reference/forecast.Arima.html">forecast.fracdiff()</a></code> now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning.</li>
 <li>
 <code><a href="../reference/forecast.Arima.html">forecast.fracdiff()</a></code>, <code><a href="../reference/forecast.stl.html">forecast.stlm()</a></code> and <code><a href="../reference/forecast.stl.html">stlf()</a></code> now return bias-adjusted fitted values when <code>biasadj = TRUE</code>.</li>
 <li>

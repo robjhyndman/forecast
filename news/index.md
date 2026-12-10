@@ -1,5 +1,12 @@
 # Changelog
 
+## forecast (development version)
+
+- [`forecast.fracdiff()`](https://pkg.robjhyndman.com/forecast/reference/forecast.Arima.md)
+  now gives correct forecasts when the series has leading missing
+  values. Previously the length of the untrimmed series was used, giving
+  wrong forecasts and a warning.
+
 ## forecast 9.1.0
 
 ### New features
@@ -224,10 +231,6 @@
 - [`forecast.ets()`](https://pkg.robjhyndman.com/forecast/reference/forecast.ets.md)
   now gives the intended error message when forecasting fails for a
   multiplicative trend model.
-- [`forecast.fracdiff()`](https://pkg.robjhyndman.com/forecast/reference/forecast.Arima.md)
-  now gives correct forecasts when the series has leading missing
-  values. Previously the length of the untrimmed series was used, giving
-  wrong forecasts and a warning.
 - [`forecast.fracdiff()`](https://pkg.robjhyndman.com/forecast/reference/forecast.Arima.md),
   [`forecast.stlm()`](https://pkg.robjhyndman.com/forecast/reference/forecast.stl.md)
   and
