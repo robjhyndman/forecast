@@ -53,6 +53,7 @@
 * `forecast.ets()` now adds the seasonal disturbance at the correct horizon in prediction intervals for ETS(A,N,A) and ETS(M,N,A) models.
 * `forecast.ets()` now uses the supplied `innov` matrix when `simulate = TRUE` instead of silently ignoring it.
 * `forecast.ets()` now gives the intended error message when forecasting fails for a multiplicative trend model.
+* `forecast.fracdiff()` now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning.
 * `forecast.fracdiff()`, `forecast.stlm()` and `stlf()` now return bias-adjusted fitted values when `biasadj = TRUE`.
 * `forecast.lm()` now returns `lower` and `upper` as matrices with columns named by level, including when a single `level` is used, so shortening time series forecasts with `forecast(fc, h = )` no longer errors.
 * `forecast.lm()` no longer leaves the row numbers of the data as names on the time series it returns.

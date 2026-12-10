@@ -52,6 +52,16 @@ test_that("arfima() checks the class of model", {
   expect_snapshot(arfima(lh, model = Arima(lh)), error = TRUE)
 })
 
+test_that("forecast.fracdiff() handles leading missing values", {
+  fit <- arfima(WWWusage)
+  fit_na <- arfima(ts(c(NA, NA, NA, WWWusage), end = end(WWWusage)))
+  expect_no_warning(fc_na <- forecast(fit_na, h = 5))
+  expect_equal(
+    as.numeric(fc_na$mean),
+    as.numeric(forecast(fit, h = 5)$mean)
+  )
+})
+
 test_that("forecast.fracdiff() checks h", {
   fit <- arfima(lh)
   expect_snapshot(error = TRUE, {
