@@ -189,6 +189,8 @@ reference:
 
 news:
   releases:
+  - text: "Version 9.1"
+    href: https://robjhyndman.com/hyndsight/forecast91.html
   - text: "Version 9.0"
     href: https://robjhyndman.com/hyndsight/forecast9.html
   - text: "Version 8.5"
