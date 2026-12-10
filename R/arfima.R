@@ -283,7 +283,6 @@ forecast.fracdiff <- function(
   h <- as.integer(h)
   # Extract data
   x <- object$x <- getResponse(object)
-  n <- length(x)
   m <- frequency(x)
   endx <- tsp(x)[2]
   if (is.null(x)) {
@@ -295,6 +294,7 @@ forecast.fracdiff <- function(
     attr(lambda, "biasadj") <- biasadj
   }
   xx <- na.ends(x)
+  n <- length(xx)
   meanx <- mean(xx)
   xx <- xx - meanx
 
