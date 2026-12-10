@@ -153,6 +153,8 @@
 <li>
 <code><a href="../reference/forecast.ets.html">forecast.ets()</a></code> now gives the intended error message when forecasting fails for a multiplicative trend model.</li>
 <li>
+<code><a href="../reference/forecast.Arima.html">forecast.fracdiff()</a></code> now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning.</li>
+<li>
 <code><a href="../reference/forecast.Arima.html">forecast.fracdiff()</a></code>, <code><a href="../reference/forecast.stl.html">forecast.stlm()</a></code> and <code><a href="../reference/forecast.stl.html">stlf()</a></code> now return bias-adjusted fitted values when <code>biasadj = TRUE</code>.</li>
 <li>
 <code><a href="../reference/forecast.lm.html">forecast.lm()</a></code> now returns <code>lower</code> and <code>upper</code> as matrices with columns named by level, including when a single <code>level</code> is used, so shortening time series forecasts with <code>forecast(fc, h = )</code> no longer errors.</li>
