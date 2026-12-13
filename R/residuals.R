@@ -44,6 +44,12 @@ residuals.forecast <- function(
   }
 }
 
+#' @export
+residuals.mean_model <- residuals.forecast
+
+#' @export
+residuals.rw_model <- residuals.forecast
+
 #' @rdname residuals.forecast
 #' @export
 residuals.ar <- function(object, type = c("innovation", "response"), ...) {
