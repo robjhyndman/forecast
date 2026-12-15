@@ -53,7 +53,7 @@ residuals.forecast <- function(
 }
 
 #' @rdname residuals.forecast
-#' @aliases residuals.ets residuals.stlm residuals.tbats residuals.splineforecast
+#' @aliases residuals.ARFIMA residuals.ets residuals.stlm residuals.tbats residuals.splineforecast
 #' @export
 residuals.fc_model <- function(
   object,
@@ -85,6 +85,9 @@ residuals.ets <- residuals.fc_model
 
 #' @export
 residuals.stlm <- residuals.fc_model
+
+#' @export
+residuals.ARFIMA <- residuals.fc_model
 
 #' @rdname residuals.forecast
 #' @export
@@ -156,38 +159,6 @@ residuals.bats <- function(
     object$errors
   } else {
     getResponse(object) - fitted(object, h = h)
-  }
-}
-
-#' @rdname residuals.forecast
-#' @export
-residuals.ARFIMA <- function(object, type = c("innovation", "response"), ...) {
-  type <- match.arg(type)
-  if (type == "innovation") {
-    if (!is.null(object$residuals)) {
-      # Object produced by arfima()
-      return(object$residuals)
-    } else {
-      # Object produced by fracdiff()
-      if ("x" %in% names(object)) {
-        x <- object$x
-      } else {
-        x <- eval.parent(str2lang(as.character(object$call)[2]))
-      }
-      if (!is.null(object$lambda)) {
-        x <- BoxCox(x, object$lambda)
-      }
-      y <- fracdiff::diffseries(x - mean(x), d = object$d)
-      fit <- arima(
-        y,
-        order = c(length(object$ar), 0, length(object$ma)),
-        include.mean = FALSE,
-        fixed = c(object$ar, -object$ma)
-      )
-      return(residuals(fit, type = "innovation"))
-    }
-  } else {
-    getResponse(object) - fitted(object)
   }
 }
 

@@ -1,8 +1,10 @@
 # forecast (development version)
 
+* `arfima()` no longer errors when refitting with `model` to a series with leading or trailing missing values.
 * `forecast.fracdiff()` now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning (@saif06910, #1350).
 * `residuals()` with `type = "response"` now returns residuals on the original scale for `mean_model()` and `rw_model()` models with a Box-Cox transformation, instead of the transformed-scale innovation residuals (@saif06910, #1351).
 * Models now have `fc_model` as the last element of their class vector rather than the first, so methods for specific model classes take precedence over `fc_model` methods.
+* `residuals()` for `arfima()` models with `type = "response"` now supports multi-step residuals via `h`, which was previously ignored.
 * `residuals()` for `spline_model()` models and their forecasts now has three types: `"innovation"` (standardized one-step forecast errors), `"response"` (observations minus one-step forecasts) and `"smooth"` (observations minus the fitted smoothing spline). Previously, the innovation residuals of models without a Box-Cox transformation, and all response residuals, were the smooth residuals.
 
 # forecast 9.1.0

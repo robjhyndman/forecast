@@ -145,10 +145,14 @@ arfima <- function(
   # Re-fit arfima model
   if (!is.null(model)) {
     fit <- model
-    fit$residuals <- fit$fitted <- fit$lambda <- NULL
-    if (!is.null(lambda)) {
-      fit$lambda <- lambda # Required for residuals.fracdiff()
-    }
+    xx <- na.ends(x)
+    armafit <- arima(
+      fracdiff::diffseries(xx - mean(xx), d = fit$d),
+      order = c(length(fit$ar), 0, length(fit$ma)),
+      include.mean = FALSE,
+      fixed = c(fit$ar, -fit$ma)
+    )
+    fit$residuals <- residuals(armafit)
   } else {
     # Estimate model
     # Strip initial and final missing values

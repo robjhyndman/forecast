@@ -3,6 +3,7 @@
 \name{residuals.forecast}
 \alias{residuals.forecast}
 \alias{residuals.fc_model}
+\alias{residuals.ARFIMA}
 \alias{residuals.ets}
 \alias{residuals.stlm}
 \alias{residuals.tbats}
@@ -11,7 +12,6 @@
 \alias{residuals.Arima}
 \alias{residuals.forecast_ARIMA}
 \alias{residuals.bats}
-\alias{residuals.ARFIMA}
 \alias{residuals.nnetar}
 \alias{residuals.tslm}
 \alias{residuals.spline_model}
@@ -26,8 +26,6 @@
 \method{residuals}{Arima}(object, type = c("innovation", "response", "regression"), h = 1, ...)
 
 \method{residuals}{bats}(object, type = c("innovation", "response"), h = 1, ...)
-
-\method{residuals}{ARFIMA}(object, type = c("innovation", "response"), ...)
 
 \method{residuals}{nnetar}(object, type = c("innovation", "response"), h = 1, ...)
 

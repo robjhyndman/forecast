@@ -83,3 +83,25 @@ test_that("arfima() returns a stationary AR part (#1347)", {
     expect_no_error(simulate(fit, nsim = 10, future = TRUE))
   }
 })
+
+test_that("arfima() refit handles missing values at the ends", {
+  fit <- arfima(WWWusage, lambda = 0.75)
+  refit <- arfima(ts(c(NA, WWWusage, NA), start = 0), model = fit)
+  expect_equal(c(residuals(refit)), c(NA, residuals(fit), NA))
+  expect_equal(c(fitted(refit)), c(NA, fitted(fit), NA))
+})
+
+test_that("arfima() refit uses the new data", {
+  fit <- arfima(window(LakeHuron, end = 1950))
+  refit <- arfima(LakeHuron, model = fit)
+  expect_length(residuals(refit), length(LakeHuron))
+  expect_equal(residuals(refit) + fitted(refit), LakeHuron)
+})
+
+test_that("residuals.ARFIMA() supports multi-step response residuals", {
+  fit <- arfima(WWWusage)
+  expect_equal(
+    residuals(fit, type = "response", h = 2),
+    WWWusage - fitted(fit, h = 2)
+  )
+})
