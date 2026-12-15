@@ -6,8 +6,17 @@
   now gives correct forecasts when the series has leading missing
   values. Previously the length of the untrimmed series was used, giving
   wrong forecasts and a warning.
+- [`residuals()`](https://rdrr.io/r/stats/residuals.html) with
+  `type = "response"` now returns residuals on the original scale for
+  [`mean_model()`](https://pkg.robjhyndman.com/forecast/reference/mean_model.md)
+  and
+  [`rw_model()`](https://pkg.robjhyndman.com/forecast/reference/rw_model.md)
+  models with a Box-Cox transformation, instead of the transformed-scale
+  innovation residuals.
 
 ## forecast 9.1.0
+
+CRAN release: 2026-12-10
 
 ### New features
 

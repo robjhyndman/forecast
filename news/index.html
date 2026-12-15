@@ -54,9 +54,11 @@
 <h2 class="pkg-version" data-toc-text="development version" id="forecast-development-version">forecast (development version)<a class="anchor" aria-label="anchor" href="#forecast-development-version"></a></h2>
 <ul><li>
 <code><a href="../reference/forecast.Arima.html">forecast.fracdiff()</a></code> now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning.</li>
+<li>
+<code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> with <code>type = "response"</code> now returns residuals on the original scale for <code><a href="../reference/mean_model.html">mean_model()</a></code> and <code><a href="../reference/rw_model.html">rw_model()</a></code> models with a Box-Cox transformation, instead of the transformed-scale innovation residuals.</li>
 </ul></div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="9.1.0" id="forecast-910">forecast 9.1.0<a class="anchor" aria-label="anchor" href="#forecast-910"></a></h2>
+<h2 class="pkg-version" data-toc-text="9.1.0" id="forecast-910">forecast 9.1.0<a class="anchor" aria-label="anchor" href="#forecast-910"></a></h2><p class="text-muted">CRAN release: 2026-12-10</p>
 <div class="section level3">
 <h3 id="new-features-9-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-9-1-0"></a></h3>
 <ul><li>
