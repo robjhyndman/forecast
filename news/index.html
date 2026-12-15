@@ -53,9 +53,18 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="forecast-development-version">forecast (development version)<a class="anchor" aria-label="anchor" href="#forecast-development-version"></a></h2>
 <ul><li>
-<code><a href="../reference/forecast.Arima.html">forecast.fracdiff()</a></code> now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning.</li>
+<code><a href="../reference/arfima.html">arfima()</a></code> no longer errors when refitting with <code>model</code> to a series with leading or trailing missing values.</li>
 <li>
-<code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> with <code>type = "response"</code> now returns residuals on the original scale for <code><a href="../reference/mean_model.html">mean_model()</a></code> and <code><a href="../reference/rw_model.html">rw_model()</a></code> models with a Box-Cox transformation, instead of the transformed-scale innovation residuals.</li>
+<code><a href="../reference/forecast.Arima.html">forecast.fracdiff()</a></code> now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning (<a href="https://github.com/saif06910" class="external-link">@saif06910</a>, <a href="https://github.com/robjhyndman/forecast/issues/1350" class="external-link">#1350</a>).</li>
+<li>
+<code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> with <code>type = "response"</code> now returns residuals on the original scale for <code><a href="../reference/mean_model.html">mean_model()</a></code> and <code><a href="../reference/rw_model.html">rw_model()</a></code> models with a Box-Cox transformation, instead of the transformed-scale innovation residuals (<a href="https://github.com/saif06910" class="external-link">@saif06910</a>, <a href="https://github.com/robjhyndman/forecast/issues/1351" class="external-link">#1351</a>).</li>
+<li>Models now have <code>fc_model</code> as the last element of their class vector rather than the first, so methods for specific model classes take precedence over <code>fc_model</code> methods.</li>
+<li>
+<code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> for <code><a href="../reference/arfima.html">arfima()</a></code> models with <code>type = "response"</code> now supports multi-step residuals via <code>h</code>, which was previously ignored.</li>
+<li>
+<code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> for <code><a href="../reference/nnetar.html">nnetar()</a></code> models with a Box-Cox transformation now returns a single series of innovation residuals, averaged over the fitted networks, instead of a matrix with one column per network. As a result, <code><a href="../reference/checkresiduals.html">checkresiduals()</a></code> no longer errors for these models, and their prediction intervals are narrower, consistent with models without a transformation.</li>
+<li>
+<code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> for <code><a href="../reference/spline_model.html">spline_model()</a></code> models and their forecasts now has three types: <code>"innovation"</code> (standardized one-step forecast errors), <code>"response"</code> (observations minus one-step forecasts) and <code>"smooth"</code> (observations minus the fitted smoothing spline). Previously, the innovation residuals of models without a Box-Cox transformation, and all response residuals, were the smooth residuals.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="9.1.0" id="forecast-910">forecast 9.1.0<a class="anchor" aria-label="anchor" href="#forecast-910"></a></h2><p class="text-muted">CRAN release: 2026-12-10</p>

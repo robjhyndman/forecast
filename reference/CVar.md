@@ -110,7 +110,7 @@ print(modelcv$fold1)
 #> a 11-6-1 network with 79 weights
 #> options were - linear output units 
 #> 
-#> sigma^2 estimated as 0.09578
+#> sigma^2 estimated as 0.01829
 #> 
 #> $accuracy
 #>                 ME     RMSE      MAE       MPE     MAPE       ACF1 Theil's U

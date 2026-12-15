@@ -284,15 +284,13 @@ Functions for analysing time series models
   [`fitted(`*`<tbats>`*`)`](https://pkg.robjhyndman.com/forecast/reference/fitted.Arima.md)
   : h-step in-sample forecasts for time series models
 - [`residuals(`*`<forecast>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
+  [`residuals(`*`<fc_model>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
   [`residuals(`*`<ar>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
   [`residuals(`*`<Arima>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
   [`residuals(`*`<bats>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
-  [`residuals(`*`<tbats>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
-  [`residuals(`*`<ets>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
-  [`residuals(`*`<ARFIMA>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
   [`residuals(`*`<nnetar>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
-  [`residuals(`*`<stlm>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
   [`residuals(`*`<tslm>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
+  [`residuals(`*`<spline_model>`*`)`](https://pkg.robjhyndman.com/forecast/reference/residuals.forecast.md)
   : Residuals for various time series models
 - [`tbats.components()`](https://pkg.robjhyndman.com/forecast/reference/tbats.components.md)
   : Extract components of a TBATS model

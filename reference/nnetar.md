@@ -134,7 +134,8 @@ useful features of the value returned by `nnetar`.
 
 - residuals:
 
-  Residuals from the fitted model. That is x minus fitted values.
+  Innovation residuals from the fitted model. That is x minus fitted
+  values, on the transformed scale if `lambda` is used.
 
 - fitted:
 

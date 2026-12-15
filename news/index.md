@@ -2,17 +2,46 @@
 
 ## forecast (development version)
 
+- [`arfima()`](https://pkg.robjhyndman.com/forecast/reference/arfima.md)
+  no longer errors when refitting with `model` to a series with leading
+  or trailing missing values.
 - [`forecast.fracdiff()`](https://pkg.robjhyndman.com/forecast/reference/forecast.Arima.md)
   now gives correct forecasts when the series has leading missing
   values. Previously the length of the untrimmed series was used, giving
-  wrong forecasts and a warning.
+  wrong forecasts and a warning
+  ([@saif06910](https://github.com/saif06910),
+  [\#1350](https://github.com/robjhyndman/forecast/issues/1350)).
 - [`residuals()`](https://rdrr.io/r/stats/residuals.html) with
   `type = "response"` now returns residuals on the original scale for
   [`mean_model()`](https://pkg.robjhyndman.com/forecast/reference/mean_model.md)
   and
   [`rw_model()`](https://pkg.robjhyndman.com/forecast/reference/rw_model.md)
   models with a Box-Cox transformation, instead of the transformed-scale
-  innovation residuals.
+  innovation residuals ([@saif06910](https://github.com/saif06910),
+  [\#1351](https://github.com/robjhyndman/forecast/issues/1351)).
+- Models now have `fc_model` as the last element of their class vector
+  rather than the first, so methods for specific model classes take
+  precedence over `fc_model` methods.
+- [`residuals()`](https://rdrr.io/r/stats/residuals.html) for
+  [`arfima()`](https://pkg.robjhyndman.com/forecast/reference/arfima.md)
+  models with `type = "response"` now supports multi-step residuals via
+  `h`, which was previously ignored.
+- [`residuals()`](https://rdrr.io/r/stats/residuals.html) for
+  [`nnetar()`](https://pkg.robjhyndman.com/forecast/reference/nnetar.md)
+  models with a Box-Cox transformation now returns a single series of
+  innovation residuals, averaged over the fitted networks, instead of a
+  matrix with one column per network. As a result,
+  [`checkresiduals()`](https://pkg.robjhyndman.com/forecast/reference/checkresiduals.md)
+  no longer errors for these models, and their prediction intervals are
+  narrower, consistent with models without a transformation.
+- [`residuals()`](https://rdrr.io/r/stats/residuals.html) for
+  [`spline_model()`](https://pkg.robjhyndman.com/forecast/reference/spline_model.md)
+  models and their forecasts now has three types: `"innovation"`
+  (standardized one-step forecast errors), `"response"` (observations
+  minus one-step forecasts) and `"smooth"` (observations minus the
+  fitted smoothing spline). Previously, the innovation residuals of
+  models without a Box-Cox transformation, and all response residuals,
+  were the smooth residuals.
 
 ## forecast 9.1.0
 

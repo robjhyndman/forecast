@@ -8,6 +8,9 @@ Returns time series of residuals from a fitted model.
 # S3 method for class 'forecast'
 residuals(object, type = c("innovation", "response"), ...)
 
+# S3 method for class 'fc_model'
+residuals(object, type = c("innovation", "response"), h = 1, ...)
+
 # S3 method for class 'ar'
 residuals(object, type = c("innovation", "response"), ...)
 
@@ -17,20 +20,8 @@ residuals(object, type = c("innovation", "response", "regression"), h = 1, ...)
 # S3 method for class 'bats'
 residuals(object, type = c("innovation", "response"), h = 1, ...)
 
-# S3 method for class 'tbats'
-residuals(object, type = c("innovation", "response"), h = 1, ...)
-
-# S3 method for class 'ets'
-residuals(object, type = c("innovation", "response"), h = 1, ...)
-
-# S3 method for class 'ARFIMA'
-residuals(object, type = c("innovation", "response"), ...)
-
 # S3 method for class 'nnetar'
 residuals(object, type = c("innovation", "response"), h = 1, ...)
-
-# S3 method for class 'stlm'
-residuals(object, type = c("innovation", "response"), ...)
 
 # S3 method for class 'tslm'
 residuals(
@@ -38,17 +29,26 @@ residuals(
   type = c("innovation", "response", "working", "deviance"),
   ...
 )
+
+# S3 method for class 'spline_model'
+residuals(object, type = c("innovation", "response", "smooth"), ...)
 ```
 
 ## Arguments
 
 - object:
 
-  An object containing a time series model of class `ar`, `Arima`,
-  `bats`, `ets`, `arfima`, `nnetar`, `stlm` or `tslm`. If `object` is of
-  class `forecast`, then the function will return `object$residuals` if
-  it exists, otherwise it returns the differences between the
-  observations and their fitted values.
+  An object containing a time series model of class `ar`, `Arima` or
+  `tslm`, or any model of class `fc_model` (such as those returned by
+  [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md),
+  [`tbats()`](https://pkg.robjhyndman.com/forecast/reference/tbats.md),
+  [`nnetar()`](https://pkg.robjhyndman.com/forecast/reference/nnetar.md),
+  [`mean_model()`](https://pkg.robjhyndman.com/forecast/reference/mean_model.md)
+  or
+  [`rw_model()`](https://pkg.robjhyndman.com/forecast/reference/rw_model.md)).
+  If `object` is of class `forecast`, then the function will return
+  `object$residuals` if it exists, otherwise it returns the differences
+  between the observations and their fitted values.
 
 - type:
 
@@ -60,7 +60,9 @@ residuals(
   transformation used, or for an ETS model with multiplicative errors. A
   `regression` residual from a dynamic regression model
   (`residuals.Arima`) is equal to the response variable minus the linear
-  combination of predictors.
+  combination of predictors. A `smooth` residual from a spline model
+  (`residuals.spline_model`) is equal to the observation minus the
+  smoothing spline.
 
 - ...:
 
@@ -88,10 +90,17 @@ data minus the effect of the regression variables. If there are no
 regression variables, the errors will be identical to the original
 series (possibly adjusted to have zero mean). `arima.errors` is a
 deprecated function which is identical to
-`residuals.Arima(object, type="regression")`. For `nnetar` objects, when
-`type = "innovation"` and `lambda` is used, a matrix of time-series
-consisting of the residuals from each of the fitted neural networks is
-returned.
+`residuals.Arima(object, type="regression")`. For `nnetar` objects, the
+fitted values are averaged over the fitted neural networks before the
+residuals are computed.
+
+For `spline_model` objects, and forecasts from them, the fitted values
+are from a smoothing spline that uses all observations, rather than
+one-step forecasts. So the response residuals are the observations minus
+the one-step forecasts, and the smooth residuals are the observations
+minus the fitted values. The innovation residuals are the one-step
+forecast errors (on the transformed scale if `lambda` is used), scaled
+to have constant variance.
 
 ## See also
 
