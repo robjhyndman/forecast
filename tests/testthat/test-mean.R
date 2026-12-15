@@ -42,3 +42,12 @@ test_that("meanf() excludes missing values when estimating uncertainty", {
 test_that("meanf() keeps series name with deprecated x argument", {
   expect_identical(meanf(x = USAccDeaths)$series, "USAccDeaths")
 })
+
+test_that("residuals() of mean_model() returns response residuals on the original scale", {
+  fit <- mean_model(AirPassengers, lambda = 0)
+  expect_equal(residuals(fit), fit$residuals)
+  expect_equal(
+    residuals(fit, type = "response"),
+    getResponse(fit) - fitted(fit)
+  )
+})

@@ -1,6 +1,7 @@
 # forecast (development version)
 
 * `forecast.fracdiff()` now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning.
+* `residuals()` with `type = "response"` now returns residuals on the original scale for `mean_model()` and `rw_model()` models with a Box-Cox transformation, instead of the transformed-scale innovation residuals.
 
 # forecast 9.1.0
 

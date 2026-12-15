@@ -87,3 +87,12 @@ test_that("rwf(), naive() and snaive() keep series name with deprecated x argume
   expect_identical(naive(x = USAccDeaths)$series, "USAccDeaths")
   expect_identical(snaive(x = USAccDeaths)$series, "USAccDeaths")
 })
+
+test_that("residuals() of rw_model() returns response residuals on the original scale", {
+  fit <- rw_model(AirPassengers, drift = TRUE, lambda = 0)
+  expect_equal(residuals(fit), fit$residuals)
+  expect_equal(
+    residuals(fit, type = "response"),
+    getResponse(fit) - fitted(fit)
+  )
+})
