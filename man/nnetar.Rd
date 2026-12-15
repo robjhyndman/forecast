@@ -87,7 +87,7 @@ extract useful features of the value returned by \code{nnetar}.
 \item{method}{The name of the forecasting method as a character string}
 \item{x}{The original time series.}
 \item{xreg}{The external regressors used in fitting (if given).}
-\item{residuals}{Residuals from the fitted model. That is x minus fitted values.}
+\item{residuals}{Innovation residuals from the fitted model. That is x minus fitted values, on the transformed scale if \code{lambda} is used.}
 \item{fitted}{Fitted values (one-step forecasts)}
 \item{...}{Other arguments}
 }

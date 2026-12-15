@@ -268,3 +268,24 @@ test_that("nnetar() works with deprecated x argument", {
 test_that("nnetar() checks the class of model", {
   expect_snapshot(nnetar(lh, model = ets(lh)), error = TRUE)
 })
+
+test_that("nnetar() innovation residuals are averaged over networks with lambda", {
+  withr::local_seed(1)
+  fit <- nnetar(lynx, p = 2, size = 2, repeats = 3, lambda = 0.5)
+  res <- residuals(fit)
+  expect_equal(
+    res,
+    BoxCox(lynx, 0.5) - BoxCox(fitted(fit), 0.5),
+    ignore_attr = TRUE
+  )
+  networks <- rowMeans(vapply(fit$model, residuals, numeric(length(lynx) - 2)))
+  expect_equal(c(res)[-(1:2)], networks * fit$scalex$scale, ignore_attr = TRUE)
+  expect_identical(fit$residuals, res)
+  expect_identical(residuals(forecast(fit, h = 2)), res)
+  expect_equal(residuals(fit, type = "response"), lynx - fitted(fit))
+  expect_no_error(capture.output(checkresiduals(fit, plot = FALSE)))
+  # Models saved by v9.0.0 to v9.1.0 stored the response residuals
+  old <- fit
+  old$residuals <- old$x - old$fitted
+  expect_identical(residuals(old), res)
+})

@@ -13,8 +13,8 @@
 #' variables, the errors will be identical to the original series (possibly
 #' adjusted to have zero mean). `arima.errors` is a deprecated function
 #' which is identical to `residuals.Arima(object, type="regression")`.
-#' For `nnetar` objects, when `type = "innovation"` and `lambda` is used, a
-#' matrix of time-series consisting of the residuals from each of the fitted neural networks is returned.
+#' For `nnetar` objects, the fitted values are averaged over the fitted neural
+#' networks before the residuals are computed.
 #'
 #' For `spline_model` objects, and forecasts from them, the fitted values are
 #' from a smoothing spline that uses all observations, rather than one-step
@@ -157,6 +157,7 @@ residuals.bats <- function(
 }
 
 #' @rdname residuals.forecast
+#' @aliases residuals.modelAR
 #' @export
 residuals.nnetar <- function(
   object,
@@ -165,23 +166,23 @@ residuals.nnetar <- function(
   ...
 ) {
   type <- match.arg(type)
-  if (type == "innovation" && !is.null(object$lambda)) {
-    res <- matrix(
-      unlist(lapply(object$model, residuals)),
-      ncol = length(object$model)
-    )
-    if (!is.null(object$scalex$scale)) {
-      res <- res * object$scalex$scale
-    }
-  } else {
-    res <- getResponse(object) - fitted(object, h = h)
+  y <- getResponse(object)
+  if (type == "response") {
+    return(y - fitted(object, h = h))
   }
-
-  tspx <- tsp(getResponse(object))
-  res <- ts(res, frequency = tspx[3L], end = tspx[2L])
-
-  res
+  # Don't use object$residuals, which is on the wrong scale for some models
+  # saved by v9.0.0 to v9.1.0
+  fits <- fitted(object)
+  if (!is.null(object$lambda)) {
+    y <- BoxCox(y, object$lambda)
+    fits <- BoxCox(fits, object$lambda)
+    attr(y, "lambda") <- attr(fits, "lambda") <- NULL
+  }
+  y - fits
 }
+
+#' @export
+residuals.modelAR <- residuals.nnetar
 
 #' @rdname residuals.forecast
 #' @export

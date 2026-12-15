@@ -70,7 +70,7 @@
 #' \item{method}{The name of the forecasting method as a character string}
 #' \item{x}{The original time series.}
 #' \item{xreg}{The external regressors used in fitting (if given).}
-#' \item{residuals}{Residuals from the fitted model. That is x minus fitted values.}
+#' \item{residuals}{Innovation residuals from the fitted model. That is x minus fitted values, on the transformed scale if `lambda` is used.}
 #' \item{fitted}{Fitted values (one-step forecasts)}
 #' \item{...}{Other arguments}
 #'
@@ -387,7 +387,6 @@ nnetar <- function(
   out$fitted <- ts(rep(NA_real_, length(out$x)))
   out$fitted[c(rep(TRUE, maxlag), j)] <- fits
   out$fitted <- copy_msts(out$x, out$fitted)
-  out$residuals <- out$x - out$fitted
   out$lags <- lags
   out$series <- yname
   out$method <- paste0("NNAR(", p)
@@ -399,7 +398,9 @@ nnetar <- function(
     out$method <- paste0(out$method, "[", m, "]")
   }
   out$call <- match.call()
-  structure(out, class = c("nnetar", "fc_model"))
+  out <- structure(out, class = c("nnetar", "fc_model"))
+  out$residuals <- residuals(out)
+  out
 }
 
 # Aggregate several neural network models

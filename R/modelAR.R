@@ -527,22 +527,3 @@ print.modelAR <- function(x, digits = max(3, getOption("digits") - 3), ...) {
 is.modelAR <- function(x) {
   inherits(x, "modelAR")
 }
-
-#' @export
-residuals.modelAR <- function(
-  object,
-  type = c("innovation", "response"),
-  h = 1,
-  ...
-) {
-  y <- getResponse(object)
-  type <- match.arg(type)
-  if (type == "innovation" && !is.null(object$lambda)) {
-    res <- object$residuals
-  } else {
-    res <- y - fitted(object, h = h)
-  }
-  res <- ts(res)
-  tsp(res) <- tsp(y)
-  res
-}
