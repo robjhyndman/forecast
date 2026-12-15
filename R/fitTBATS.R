@@ -575,7 +575,7 @@ fitSpecificTBATS <- function(
     p = p,
     q = q
   )
-  class(model.for.output) <- c("fc_model", "tbats", "bats")
+  class(model.for.output) <- c("tbats", "bats", "fc_model")
   model.for.output
 }
 

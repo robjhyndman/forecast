@@ -255,7 +255,7 @@ arfima <- function(
   fit$lambda <- lambda
   fit$call <- match.call()
   fit$series <- seriesname
-  fit <- structure(fit, class = c("fc_model", "ARFIMA", "fracdiff"))
+  fit <- structure(fit, class = c("ARFIMA", "fracdiff", "fc_model"))
   fit
 }
 

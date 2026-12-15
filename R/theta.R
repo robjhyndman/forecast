@@ -104,7 +104,7 @@ theta_model <- function(
       lambda = lambda,
       call = match.call()
     ),
-    class = c("fc_model", "theta_model")
+    class = c("theta_model", "fc_model")
   )
 }
 

@@ -117,7 +117,7 @@ rw_model <- function(
       lambda = lambda,
       call = match.call()
     ),
-    class = c("fc_model", "rw_model")
+    class = c("rw_model", "fc_model")
   )
 }
 

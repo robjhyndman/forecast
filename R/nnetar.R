@@ -399,7 +399,7 @@ nnetar <- function(
     out$method <- paste0(out$method, "[", m, "]")
   }
   out$call <- match.call()
-  structure(out, class = c("fc_model", "nnetar"))
+  structure(out, class = c("nnetar", "fc_model"))
 }
 
 # Aggregate several neural network models

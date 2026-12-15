@@ -82,7 +82,7 @@ baggedModel <- function(
   out$method <- "baggedModel"
 
   out$call <- match.call()
-  structure(out, class = c("fc_model", "baggedModel"))
+  structure(out, class = c("baggedModel", "fc_model"))
 }
 
 #' @rdname baggedModel

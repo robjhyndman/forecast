@@ -177,7 +177,7 @@ spline_model <- function(
       onestepf = yfit,
       call = match.call()
     ),
-    class = c("fc_model", "spline_model")
+    class = c("spline_model", "fc_model")
   )
 }
 

@@ -126,7 +126,7 @@ tbats <- function(
       method = "TBATS",
       call = match.call()
     )
-    return(structure(fit, class = c("fc_model", "bats")))
+    return(structure(fit, class = c("bats", "fc_model")))
   }
 
   # Check for observations are positive

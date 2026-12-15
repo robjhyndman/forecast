@@ -2,19 +2,22 @@
 % Please edit documentation in R/residuals.R
 \name{residuals.forecast}
 \alias{residuals.forecast}
+\alias{residuals.fc_model}
+\alias{residuals.ets}
+\alias{residuals.stlm}
+\alias{residuals.tbats}
 \alias{residuals.ar}
 \alias{residuals.Arima}
 \alias{residuals.forecast_ARIMA}
 \alias{residuals.bats}
-\alias{residuals.tbats}
-\alias{residuals.ets}
 \alias{residuals.ARFIMA}
 \alias{residuals.nnetar}
-\alias{residuals.stlm}
 \alias{residuals.tslm}
 \title{Residuals for various time series models}
 \usage{
 \method{residuals}{forecast}(object, type = c("innovation", "response"), ...)
+
+\method{residuals}{fc_model}(object, type = c("innovation", "response"), h = 1, ...)
 
 \method{residuals}{ar}(object, type = c("innovation", "response"), ...)
 
@@ -22,15 +25,9 @@
 
 \method{residuals}{bats}(object, type = c("innovation", "response"), h = 1, ...)
 
-\method{residuals}{tbats}(object, type = c("innovation", "response"), h = 1, ...)
-
-\method{residuals}{ets}(object, type = c("innovation", "response"), h = 1, ...)
-
 \method{residuals}{ARFIMA}(object, type = c("innovation", "response"), ...)
 
 \method{residuals}{nnetar}(object, type = c("innovation", "response"), h = 1, ...)
-
-\method{residuals}{stlm}(object, type = c("innovation", "response"), ...)
 
 \method{residuals}{tslm}(
   object,
@@ -40,7 +37,8 @@
 }
 \arguments{
 \item{object}{An object containing a time series model of class \code{ar},
-\code{Arima}, \code{bats}, \code{ets}, \code{arfima}, \code{nnetar}, \code{stlm} or \code{tslm}.
+\code{Arima} or \code{tslm}, or any model of class \code{fc_model} (such as those returned
+by \code{\link[=ets]{ets()}}, \code{\link[=tbats]{tbats()}}, \code{\link[=nnetar]{nnetar()}}, \code{\link[=mean_model]{mean_model()}} or \code{\link[=rw_model]{rw_model()}}).
 If \code{object} is of class \code{forecast}, then the function will return
 \code{object$residuals} if it exists, otherwise it returns the differences between
 the observations and their fitted values.}

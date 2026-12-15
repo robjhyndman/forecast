@@ -177,7 +177,7 @@ croston_model <- function(
     series = series
   )
   output$call <- match.call()
-  structure(output, class = c("fc_model", "croston_model"))
+  structure(output, class = c("croston_model", "fc_model"))
 }
 
 croston_estimate <- function(

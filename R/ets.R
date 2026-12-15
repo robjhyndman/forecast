@@ -557,7 +557,7 @@ ets <- function(
   }
 
   model$lambda <- lambda
-  structure(model, class = c("fc_model", "ets"))
+  structure(model, class = c("ets", "fc_model"))
 }
 
 #' @export

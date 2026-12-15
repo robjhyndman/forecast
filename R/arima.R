@@ -114,7 +114,7 @@ search.arima <- function(
       }
     }
     if (!is.null(bestfit)) {
-      class(bestfit) <- c("fc_model", "forecast_ARIMA", "ARIMA", "Arima")
+      class(bestfit) <- c("forecast_ARIMA", "ARIMA", "Arima", "fc_model")
     }
   }
 
@@ -758,7 +758,7 @@ Arima <- function(
   }
   out <- structure(
     tmp,
-    class = c("fc_model", "forecast_ARIMA", "ARIMA", "Arima")
+    class = c("forecast_ARIMA", "ARIMA", "Arima", "fc_model")
   )
   out$fitted <- fitted.Arima(out)
   out

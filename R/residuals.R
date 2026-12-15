@@ -17,7 +17,8 @@
 #' matrix of time-series consisting of the residuals from each of the fitted neural networks is returned.
 #'
 #' @param object An object containing a time series model of class `ar`,
-#' `Arima`, `bats`, `ets`, `arfima`, `nnetar`, `stlm` or `tslm`.
+#' `Arima` or `tslm`, or any model of class `fc_model` (such as those returned
+#' by [ets()], [tbats()], [nnetar()], [mean_model()] or [rw_model()]).
 #' If `object` is of class `forecast`, then the function will return
 #' `object$residuals` if it exists, otherwise it returns the differences between
 #' the observations and their fitted values.
@@ -44,11 +45,39 @@ residuals.forecast <- function(
   }
 }
 
+#' @rdname residuals.forecast
+#' @aliases residuals.ets residuals.stlm residuals.tbats
 #' @export
-residuals.mean_model <- residuals.forecast
+residuals.fc_model <- function(
+  object,
+  type = c("innovation", "response"),
+  h = 1,
+  ...
+) {
+  # Models saved by earlier versions have "fc_model" first in the class vector
+  # (v9.0.0 to v9.1.0) or not at all (before v9.0.0). Put it last and dispatch
+  # again, so that any method for the specific model class is used.
+  if (tail(class(object), 1) != "fc_model") {
+    class(object) <- c(setdiff(class(object), "fc_model"), "fc_model")
+    if (missing(type)) {
+      return(residuals(object, h = h, ...))
+    }
+    return(residuals(object, type = type, h = h, ...))
+  }
+  type <- match.arg(type)
+  if (type == "innovation") {
+    object$residuals
+  } else {
+    getResponse(object) - fitted(object, h = h)
+  }
+}
+
+# Needed for models saved before v9.0.0, which do not have class "fc_model"
+#' @export
+residuals.ets <- residuals.fc_model
 
 #' @export
-residuals.rw_model <- residuals.forecast
+residuals.stlm <- residuals.fc_model
 
 #' @rdname residuals.forecast
 #' @export
@@ -125,38 +154,6 @@ residuals.bats <- function(
 
 #' @rdname residuals.forecast
 #' @export
-residuals.tbats <- function(
-  object,
-  type = c("innovation", "response"),
-  h = 1,
-  ...
-) {
-  type <- match.arg(type)
-  if (type == "innovation") {
-    object$errors
-  } else {
-    getResponse(object) - fitted(object, h = h)
-  }
-}
-
-#' @rdname residuals.forecast
-#' @export
-residuals.ets <- function(
-  object,
-  type = c("innovation", "response"),
-  h = 1,
-  ...
-) {
-  type <- match.arg(type)
-  if (type == "innovation") {
-    object$residuals
-  } else {
-    getResponse(object) - fitted(object, h = h)
-  }
-}
-
-#' @rdname residuals.forecast
-#' @export
 residuals.ARFIMA <- function(object, type = c("innovation", "response"), ...) {
   type <- match.arg(type)
   if (type == "innovation") {
@@ -212,17 +209,6 @@ residuals.nnetar <- function(
   res <- ts(res, frequency = tspx[3L], end = tspx[2L])
 
   res
-}
-
-#' @rdname residuals.forecast
-#' @export
-residuals.stlm <- function(object, type = c("innovation", "response"), ...) {
-  type <- match.arg(type)
-  if (type == "innovation") {
-    object$residuals
-  } else {
-    getResponse(object) - fitted(object)
-  }
 }
 
 #' @rdname residuals.forecast

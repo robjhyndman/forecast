@@ -147,7 +147,7 @@ bats <- function(
       method = "BATS",
       call = match.call()
     )
-    return(structure(fit, class = c("fc_model", "bats")))
+    return(structure(fit, class = c("bats", "fc_model")))
   }
 
   # Check for non-positive data

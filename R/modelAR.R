@@ -363,7 +363,7 @@ modelAR <- function(
     }
   }
   out$call <- match.call()
-  structure(out, class = c("fc_model", "modelAR"))
+  structure(out, class = c("modelAR", "fc_model"))
 }
 
 #' Forecasting using user-defined model

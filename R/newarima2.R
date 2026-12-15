@@ -1305,7 +1305,7 @@ myarima <- function(
 
     return(structure(
       fit,
-      class = c("fc_model", "forecast_ARIMA", "ARIMA", "Arima")
+      class = c("forecast_ARIMA", "ARIMA", "Arima", "fc_model")
     ))
   } else {
     # Catch errors due to unused arguments

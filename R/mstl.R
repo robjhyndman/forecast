@@ -572,7 +572,7 @@ stlm <- function(
       fitted = fits,
       residuals = res
     ),
-    class = c("fc_model", "stlm")
+    class = c("stlm", "fc_model")
   )
 }
 
