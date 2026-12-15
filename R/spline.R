@@ -429,21 +429,21 @@ simulate.spline_model <- function(
   )
 }
 
+#' @rdname residuals.forecast
 #' @export
 residuals.spline_model <- function(
   object,
-  type = c("innovation", "response"),
-  h = 1,
+  type = c("innovation", "response", "smooth"),
   ...
 ) {
-  y <- getResponse(object)
   type <- match.arg(type)
-  if (type == "innovation" && !is.null(object$lambda)) {
-    res <- object$residuals
-  } else {
-    res <- y - fitted(object, h = h)
-  }
-  res <- ts(res)
-  tsp(res) <- tsp(y)
-  res
+  switch(
+    type,
+    innovation = object$residuals,
+    response = getResponse(object) - object$onestepf,
+    smooth = getResponse(object) - fitted(object)
+  )
 }
+
+#' @export
+residuals.splineforecast <- residuals.spline_model

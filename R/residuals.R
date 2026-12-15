@@ -16,13 +16,20 @@
 #' For `nnetar` objects, when `type = "innovation"` and `lambda` is used, a
 #' matrix of time-series consisting of the residuals from each of the fitted neural networks is returned.
 #'
+#' For `spline_model` objects, and forecasts from them, the fitted values are
+#' from a smoothing spline that uses all observations, rather than one-step
+#' forecasts. So the response residuals are the observations minus the one-step
+#' forecasts, and the smooth residuals are the observations minus the fitted
+#' values. The innovation residuals are the one-step forecast errors (on the
+#' transformed scale if `lambda` is used), scaled to have constant variance.
+#'
 #' @param object An object containing a time series model of class `ar`,
 #' `Arima` or `tslm`, or any model of class `fc_model` (such as those returned
 #' by [ets()], [tbats()], [nnetar()], [mean_model()] or [rw_model()]).
 #' If `object` is of class `forecast`, then the function will return
 #' `object$residuals` if it exists, otherwise it returns the differences between
 #' the observations and their fitted values.
-#' @param type Type of residual. The `innovation` residuals are estimates of the innovations in the model; these should look like white noise for a well-fitted model. The `response` residuals are equal to the observation minus its fitted value. For many models, `innovation` and `response` residuals will be identical, but not if there has been a transformation used, or for an ETS model with multiplicative errors. A `regression` residual from a dynamic regression model (`residuals.Arima`) is equal to the response variable minus the linear combination of predictors.
+#' @param type Type of residual. The `innovation` residuals are estimates of the innovations in the model; these should look like white noise for a well-fitted model. The `response` residuals are equal to the observation minus its fitted value. For many models, `innovation` and `response` residuals will be identical, but not if there has been a transformation used, or for an ETS model with multiplicative errors. A `regression` residual from a dynamic regression model (`residuals.Arima`) is equal to the response variable minus the linear combination of predictors. A `smooth` residual from a spline model (`residuals.spline_model`) is equal to the observation minus the smoothing spline.
 #' @param h If `type = "response"`, then the fitted values are computed for
 #' `h`-step forecasts.
 #' @param ... Other arguments not used.
@@ -46,7 +53,7 @@ residuals.forecast <- function(
 }
 
 #' @rdname residuals.forecast
-#' @aliases residuals.ets residuals.stlm residuals.tbats
+#' @aliases residuals.ets residuals.stlm residuals.tbats residuals.splineforecast
 #' @export
 residuals.fc_model <- function(
   object,

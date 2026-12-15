@@ -39,3 +39,30 @@ test_that("simulate.spline_model() works with future = FALSE", {
   expect_all_true(is.finite(sim))
   expect_equal(sim, expected)
 })
+
+test_that("residuals() returns three types of residuals for spline models", {
+  for (lambda in list(NULL, 0)) {
+    fit <- spline_model(uspop, lambda = lambda)
+    fc <- forecast(fit, h = 3)
+    expect_identical(residuals(fit), fit$residuals)
+    expect_equal(residuals(fit, type = "response"), uspop - fit$onestepf)
+    expect_equal(residuals(fit, type = "smooth"), uspop - fitted(fit))
+    for (type in c("innovation", "response", "smooth")) {
+      expect_identical(residuals(fc, type = type), residuals(fit, type = type))
+    }
+    # Response residuals are consistent with accuracy()
+    expect_equal(
+      sqrt(mean(residuals(fit, type = "response")^2, na.rm = TRUE)),
+      accuracy(fit)[, "RMSE"],
+      ignore_attr = TRUE
+    )
+  }
+})
+
+test_that("innovation residuals of spline models are not affected by a shift", {
+  expect_equal(
+    residuals(spline_model(Nile)),
+    residuals(spline_model(Nile, lambda = 1)),
+    tolerance = 1e-4
+  )
+})
