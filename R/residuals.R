@@ -61,9 +61,9 @@ residuals.fc_model <- function(
   h = 1,
   ...
 ) {
-  # Models saved by earlier versions have "fc_model" first in the class vector
-  # (v9.0.0 to v9.1.0) or not at all (before v9.0.0). Put it last and dispatch
-  # again, so that any method for the specific model class is used.
+  # Models saved by v9.0.0 to v9.1.0 have "fc_model" first in the class vector.
+  # Put it last and dispatch again, so that any method for the specific model
+  # class is used.
   if (tail(class(object), 1) != "fc_model") {
     class(object) <- c(setdiff(class(object), "fc_model"), "fc_model")
     if (missing(type)) {
@@ -79,13 +79,7 @@ residuals.fc_model <- function(
   }
 }
 
-# Needed for models saved before v9.0.0, which do not have class "fc_model"
-#' @export
-residuals.ets <- residuals.fc_model
-
-#' @export
-residuals.stlm <- residuals.fc_model
-
+# Needed so that fracdiff:::residuals.fracdiff() is not used
 #' @export
 residuals.ARFIMA <- residuals.fc_model
 
