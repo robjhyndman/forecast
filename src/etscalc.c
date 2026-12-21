@@ -33,9 +33,6 @@ void etscalc_internal(const double *y, int n, const double *x_init, double *stat
 void etscalc_internal(const double *y, int n, const double *x_init, double *states, int m,
                       int error, int trend, int season, double alpha, double beta, double gamma,
                       double phi, double *e, double *fits, double *lik, double *amse, int nmse) {
-  double oldl, l, oldb = 0.0, b = 0.0, olds[MAX_PERIOD], s[MAX_PERIOD],
-      f[MAX_NMSE], lik2, tmp, denom[MAX_NMSE];
-
   if (m > MAX_PERIOD && season > NONE) {
     *lik = NA_REAL;
     return;
@@ -49,15 +46,18 @@ void etscalc_internal(const double *y, int n, const double *x_init, double *stat
   const int nstates = m * (season > NONE) + 1 + (trend > NONE);
 
   // Copy initial state components
-  l = x_init[0];
+  double l = x_init[0];
+  double b = 0.0;
   if (trend > NONE)
     b = x_init[1];
+  double s[MAX_PERIOD];
   if (season > NONE) {
     memcpy(s, &x_init[(trend > NONE) + 1], m * sizeof(double));
   }
 
   *lik = 0.0;
-  lik2 = 0.0;
+  double lik2 = 0.0;
+  double denom[MAX_NMSE];
   for (int j = 0; j < nmse; j++) {
     amse[j] = 0.0;
     denom[j] = 0.0;
@@ -65,13 +65,14 @@ void etscalc_internal(const double *y, int n, const double *x_init, double *stat
 
   for (int i = 0; i < n; i++) {
     // COPY PREVIOUS STATE
-    oldl = l;
-    if (trend > NONE)
-      oldb = b;
+    const double oldl = l;
+    const double oldb = b;
+    double olds[MAX_PERIOD];
     if (season > NONE)
       memcpy(olds, s, m * sizeof(double));
 
     // ONE STEP FORECAST
+    double f[MAX_NMSE];
     forecast(oldl, oldb, olds, m, trend, season, phi, f, nmse);
     fits[i] = f[0];
     if (R_IsNA(fits[i])) {
@@ -89,10 +90,7 @@ void etscalc_internal(const double *y, int n, const double *x_init, double *stat
     for (int j = 0; j < nmse; j++) {
       if (i + j < n) {
         denom[j] += 1.0;
-        if (R_IsNA(y[i + j]))
-          tmp = 0.0;
-        else
-          tmp = y[i + j] - f[j];
+        const double tmp = R_IsNA(y[i + j]) ? 0.0 : y[i + j] - f[j];
         amse[j] = (amse[j] * (denom[j] - 1.0) + (tmp * tmp)) / denom[j];
       }
     }
@@ -196,16 +194,15 @@ SEXP etssimulate(SEXP x, SEXP m, SEXP error, SEXP trend, SEXP season,
   SEXP result = PROTECT(Rf_allocVector(REALSXP, h_val));
   double *y = REAL(result);
 
-  double oldl, oldb = 0.0, olds[MAX_PERIOD], f[1];
-
   for (int i = 0; i < h_val; i++) {
-    oldl = l;
-    if (trend_val > NONE)
-      oldb = b;
+    const double oldl = l;
+    const double oldb = b;
+    double olds[MAX_PERIOD];
     if (season_val > NONE)
       memcpy(olds, s, m_val * sizeof(double));
 
     // ONE STEP FORECAST
+    double f[1];
     forecast(oldl, oldb, olds, m_val, trend_val, season_val, phi_val, f, 1);
     if (R_IsNA(f[0])) {
       for (int k = 0; k < h_val; k++)
@@ -267,7 +264,8 @@ SEXP etsforecast(SEXP x, SEXP m, SEXP trend, SEXP season, SEXP phi, SEXP h) {
 
 static void forecast(double l, double b, const double *s, int m, int trend,
                      int season, double phi, double *f, int h) {
-  double phistar = phi, phipow = phi;
+  double phistar = phi;
+  double phipow = phi;
   int j = m - 1;
 
   // FORECASTS
@@ -303,9 +301,8 @@ static void update(double oldl, double *l, double oldb, double *b,
                    const double *olds, double *s, int m, int trend, int season,
                    double alpha, double beta, double gamma, double phi,
                    double y) {
-  double q, p, r, t, phib;
-
   // NEW LEVEL
+  double q, phib;
   if (trend == NONE) {
     q = oldl; // l(t-1)
     phib = 0.0;
@@ -319,6 +316,7 @@ static void update(double oldl, double *l, double oldb, double *b,
     phib = pow(oldb, phi);
     q = oldl * phib; // l(t-1)*b(t-1)^phi
   }
+  double p;
   if (R_IsNA(y))
     p = q;
   else if (season == NONE)
@@ -335,6 +333,7 @@ static void update(double oldl, double *l, double oldb, double *b,
 
   // NEW GROWTH
   if (trend > NONE) {
+    double r;
     if (trend == ADD)
       r = (*l) - oldl; // l[t]-l[t-1]
     else { // if(trend==MULT)
@@ -350,6 +349,7 @@ static void update(double oldl, double *l, double oldb, double *b,
 
   // NEW SEASON
   if (season > NONE) {
+    double t;
     if (R_IsNA(y))
       t = olds[m - 1];
     else if (season == ADD)
