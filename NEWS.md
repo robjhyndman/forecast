@@ -1,5 +1,6 @@
 # forecast (development version)
 
+* `ets()` is now more than twice as fast for monthly data, with a smaller gain for quarterly data. Estimates are unchanged except in rare cases, mostly because rounding error no longer rejects valid parameters of seasonal models without a trend (@saif06910).
 * `arfima()` no longer errors when refitting with `model` to a series with leading or trailing missing values.
 * `forecast.fracdiff()` now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning (@saif06910, #1350).
 * `residuals()` with `type = "response"` now returns residuals on the original scale for `mean_model()` and `rw_model()` models with a Box-Cox transformation, instead of the transformed-scale innovation residuals (@saif06910, #1351).

@@ -160,6 +160,23 @@ bool EtsTargetFunction::check_params() {
   return true;
 }
 
+// Schur-Cohn test: do all roots of a polynomial with leading coefficient 1 lie
+// inside a circle? Each step lowers the degree by one, without finding roots.
+static bool roots_within(std::vector<double> p, double radius) {
+  double scale = 1;
+  for (double &coef : p) {
+    coef /= scale;
+    scale *= radius;
+  }
+  for (std::size_t n = p.size() - 1; n > 0; n--) {
+    const double k = p[n];
+    if (!(std::fabs(k) < 1)) return false;
+    const std::vector<double> old(p);
+    for (std::size_t i = 1; i < n; i++) p[i] = (old[i] - k * old[n - i]) / (1 - k * k);
+  }
+  return true;
+}
+
 bool EtsTargetFunction::admissible() {
   if (phi < 0 || phi > 1 + 1e-8) return false;
 
@@ -187,37 +204,18 @@ bool EtsTargetFunction::admissible() {
 
     // End of easy tests. Now use characteristic equation
 
-    std::vector<double> opr;
-    opr.push_back(1);
-    opr.push_back(alpha + beta - phi);
-
-    for (int i = 0; i < m - 2; i++) opr.push_back(alpha + beta - alpha * phi);
-
-    opr.push_back(alpha + beta - alpha * phi + gamma - 1);
-    opr.push_back(phi * (1 - alpha - gamma));
-
-    int degree = opr.size() - 1;
-
-    std::vector<double> opi;
-    opi.resize(opr.size(), 0);
-
-    std::vector<double> zeror(degree);
-    std::vector<double> zeroi(degree);
-
-    bool fail;
-
-    R_cpolyroot(opr.data(), opi.data(), &degree, zeror.data(), zeroi.data(),
-                &fail);
-
-    if (fail) return false;
-
-    double max = 0;
-    for (std::size_t i = 0; i < zeror.size(); i++) {
-      const double abs_val = std::sqrt(zeror[i] * zeror[i] + zeroi[i] * zeroi[i]);
-      max = std::max(max, abs_val);
+    std::vector<double> p(m + 2, alpha + beta - alpha * phi);
+    p[0] = 1;
+    p[1] = alpha + beta - phi;
+    p[m] = alpha + beta - alpha * phi + gamma - 1;
+    p[m + 1] = phi * (1 - alpha - gamma);
+    if (beta == 0 && phi == 1) {
+      // Without a trend there is always a root at 1. Divide it out exactly.
+      std::fill(p.begin() + 1, p.begin() + m, alpha);
+      p[m] = alpha + gamma - 1;
+      p.pop_back();
     }
-
-    if (max > 1 + 1e-10) return false;
+    if (!roots_within(p, 1 + 1e-10)) return false;
   }
 
   return true;
