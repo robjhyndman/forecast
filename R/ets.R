@@ -694,7 +694,8 @@ etsmodel <- function(
     lowerb = lower,
     upperb = upper,
     opt.crit = opt.crit,
-    nmse = as.integer(nmse),
+    # Only the AMSE objective uses errors beyond the first horizon
+    nmse = if (opt.crit == "amse") as.integer(nmse) else 1L,
     bounds = bounds,
     m = m,
     pnames = names(par),
