@@ -1,6 +1,7 @@
 # forecast (development version)
 
 * `arfima()` no longer errors when refitting with `model` to a series with leading or trailing missing values.
+* `bats()` and `tbats()` now store the series as fitted when there are missing values, so forecasts start after the last observation used. Previously only the longest contiguous portion was fitted, but the forecasts and fitted values were dated as if the whole series had been used, and `tbats()` failed for non-seasonal time series (@saif06910, #1354).
 * `forecast.fracdiff()` now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning (@saif06910, #1350).
 * `residuals()` with `type = "response"` now returns residuals on the original scale for `mean_model()` and `rw_model()` models with a Box-Cox transformation, instead of the transformed-scale innovation residuals (@saif06910, #1351).
 * Models now have `fc_model` as the last element of their class vector rather than the first, so methods for specific model classes take precedence over `fc_model` methods.
