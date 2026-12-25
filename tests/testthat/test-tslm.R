@@ -263,3 +263,16 @@ test_that("tslm with string formula", {
   fit <- tslm("USAccDeaths ~ trend + season")
   expect_s3_class(fit, "tslm")
 })
+
+test_that("CV() matches lm() when tslm() is fitted with missing values", {
+  internal <- leading <- AirPassengers
+  internal[20:25] <- NA
+  leading[1:15] <- NA
+  for (y in list(internal, leading)) {
+    df <- data.frame(y = c(y), trend = seq_along(y), season = factor(cycle(y)))
+    expect_equal(
+      CV(tslm(y ~ trend + season)),
+      CV(lm(y ~ trend + season, data = df))
+    )
+  }
+})
