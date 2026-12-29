@@ -170,3 +170,37 @@ test_that("tbats() works in parallel with a single model combination", {
   expect_gt(fit$damping.parameter, 0)
   expect_equal(fit$seasonal.periods, 12)
 })
+
+test_that("bats() and tbats() forecast from the end of the series they fit", {
+  y <- USAccDeaths
+  y[57] <- NA
+  components <- c("mean", "lower", "upper", "x", "fitted", "residuals")
+  for (fn in list(bats, tbats)) {
+    fit <- function(y) {
+      fn(
+        y,
+        use.box.cox = FALSE,
+        use.trend = FALSE,
+        use.arma.errors = FALSE,
+        use.parallel = FALSE
+      )
+    }
+    expect_warning(fit_na <- fit(y), "longest contiguous portion")
+    fit_window <- fit(subset(USAccDeaths, end = 56))
+    expect_equal(
+      forecast(fit_na, h = 12)[components],
+      forecast(fit_window, h = 12)[components]
+    )
+  }
+})
+
+test_that("tbats() works for non-seasonal time series with missing values", {
+  y <- WWWusage
+  y[3] <- NA
+  expect_warning(
+    fit <- tbats(y, use.arma.errors = FALSE, use.parallel = FALSE),
+    "longest contiguous portion"
+  )
+  expect_equal(tsp(fitted(fit)), c(4, 100, 1))
+  expect_equal(tsp(forecast(fit, h = 5)$mean), c(101, 105, 1))
+})

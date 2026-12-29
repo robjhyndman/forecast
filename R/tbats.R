@@ -100,6 +100,10 @@ tbats <- function(
     if (!is.null(attr_y$tsp)) {
       attr_y$tsp[1:2] <- range(time(y))
     }
+    # Store the series as fitted, so that forecasts follow its last observation
+    attr_y$names <- NULL
+    origy <- as.numeric(y)
+    attributes(origy) <- attr_y
   }
 
   # Refit model if available
