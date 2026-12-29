@@ -5,6 +5,16 @@
 - [`arfima()`](https://pkg.robjhyndman.com/forecast/reference/arfima.md)
   no longer errors when refitting with `model` to a series with leading
   or trailing missing values.
+- [`bats()`](https://pkg.robjhyndman.com/forecast/reference/bats.md) and
+  [`tbats()`](https://pkg.robjhyndman.com/forecast/reference/tbats.md)
+  now store the series as fitted when there are missing values, so
+  forecasts start after the last observation used. Previously only the
+  longest contiguous portion was fitted, but the forecasts and fitted
+  values were dated as if the whole series had been used, and
+  [`tbats()`](https://pkg.robjhyndman.com/forecast/reference/tbats.md)
+  failed for non-seasonal time series
+  ([@saif06910](https://github.com/saif06910),
+  [\#1354](https://github.com/robjhyndman/forecast/issues/1354)).
 - [`forecast.fracdiff()`](https://pkg.robjhyndman.com/forecast/reference/forecast.Arima.md)
   now gives correct forecasts when the series has leading missing
   values. Previously the length of the untrimmed series was used, giving
