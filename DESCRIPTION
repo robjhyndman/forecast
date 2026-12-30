@@ -51,7 +51,6 @@ Authors@R: c(
   person("Farah", "Yasmeen", role = "aut", comment = c(ORCID = "0000-0002-1479-5401")),
   person("Azul", "Garza", role = "ctb"),
   person("Daniele", "Girolimetto", role = "ctb"),
-  person("Ross", "Ihaka", role = c("ctb", "cph")),
   person("R Core Team", role = c("ctb", "cph")),
   person("Daniel", "Reid", role = "ctb"),
   person("David", "Shaub", role = "ctb"),

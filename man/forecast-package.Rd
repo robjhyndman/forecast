@@ -41,7 +41,6 @@ Other contributors:
 \itemize{
   \item Azul Garza [contributor]
   \item Daniele Girolimetto [contributor]
-  \item Ross Ihaka [contributor, copyright holder]
   \item R Core Team [contributor, copyright holder]
   \item Daniel Reid [contributor]
   \item David Shaub [contributor]
