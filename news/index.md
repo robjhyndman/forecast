@@ -225,6 +225,13 @@ CRAN release: 2026-12-10
   `approximation = TRUE` and `truncate` is set, so model selection no
   longer fails.
 - [`auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.md)
+  with `truncate` now stores the truncated series the model was fitted
+  to. Previously it stored the full series, so drift forecasts did not
+  continue from the end of the data and
+  [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) and
+  [`residuals()`](https://rdrr.io/r/stats/residuals.html) were shorter
+  than the stored series.
+- [`auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.md)
   stepwise search now searches models without a constant when the null
   model without one is best.
 - [`autolayer()`](https://ggplot2.tidyverse.org/reference/autolayer.html)
