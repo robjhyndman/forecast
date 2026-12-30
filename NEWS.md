@@ -12,6 +12,7 @@
 * `residuals()` for `arfima()` models with `type = "response"` now supports multi-step residuals via `h`, which was previously ignored.
 * `residuals()` for `nnetar()` models with a Box-Cox transformation now returns a single series of innovation residuals, averaged over the fitted networks, instead of a matrix with one column per network. As a result, `checkresiduals()` no longer errors for these models, and their prediction intervals are narrower, consistent with models without a transformation.
 * `residuals()` for `spline_model()` models and their forecasts now has three types: `"innovation"` (standardized one-step forecast errors), `"response"` (observations minus one-step forecasts) and `"smooth"` (observations minus the fitted smoothing spline). Previously, the innovation residuals of models without a Box-Cox transformation, and all response residuals, were the smooth residuals.
+* `thetaf()` and `forecast.theta_model()` now scale the prediction intervals by the seasonal component when the seasonality is multiplicative. Previously the intervals were too wide in low seasons and too narrow in high seasons. The bias adjustment used when `biasadj = TRUE` is similarly corrected for both forecasts and fitted values (@numero-uno-jpn, #1357).
 
 # forecast 9.1.0
 

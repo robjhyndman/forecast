@@ -77,15 +77,17 @@ theta_model <- function(
   # Fitted values and residuals
   fitted <- fitted(ses_model)
   res <- y - fitted
+  fvar <- var(res, na.rm = TRUE)
   if (seasonal) {
     if (type == "multiplicative") {
       fitted <- fitted * seas_component
+      fvar <- fvar * seas_component^2
     } else {
       fitted <- fitted + seas_component
     }
   }
   if (!is.null(lambda)) {
-    fitted <- InvBoxCox(fitted, lambda, biasadj, var(res, na.rm = TRUE))
+    fitted <- InvBoxCox(fitted, lambda, biasadj, fvar)
   }
 
   # Return results
@@ -182,18 +184,21 @@ forecast.theta_model <- function(
   fcast$mean <- fcast$mean +
     object$drift * (seq_len(h) - 1 + (1 - (1 - object$alpha)^n) / object$alpha)
 
+  fcast.se <- sqrt(object$sigma2) * sqrt((0:(h - 1)) * object$alpha^2 + 1)
+
   # Reseasonalize
   if (seasonal) {
     seas_h <- rep(object$seas_component, trunc(1 + h / m))[seq_len(h)]
     if (object$type == "multiplicative") {
       fcast$mean <- fcast$mean * seas_h
+      # Seasonal indexes can be negative after a Box-Cox transformation
+      fcast.se <- fcast.se * abs(seas_h)
     } else {
       fcast$mean <- fcast$mean + seas_h
     }
   }
 
   # Find prediction intervals
-  fcast.se <- sqrt(object$sigma2) * sqrt((0:(h - 1)) * object$alpha^2 + 1)
   hilo <- normal_intervals(fcast$mean, fcast.se, level)
   fcast$lower <- ts(hilo$lower)
   fcast$upper <- ts(hilo$upper)
