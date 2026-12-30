@@ -104,6 +104,20 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// admissible
+bool admissible(double alpha, const Rcpp::Nullable<double>& beta, const Rcpp::Nullable<double>& gamma, const Rcpp::Nullable<double>& phi, int m);
+RcppExport SEXP _forecast_admissible(SEXP alphaSEXP, SEXP betaSEXP, SEXP gammaSEXP, SEXP phiSEXP, SEXP mSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< double >::type alpha(alphaSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::Nullable<double>& >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::Nullable<double>& >::type gamma(gammaSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::Nullable<double>& >::type phi(phiSEXP);
+    Rcpp::traits::input_parameter< int >::type m(mSEXP);
+    rcpp_result_gen = Rcpp::wrap(admissible(alpha, beta, gamma, phi, m));
+    return rcpp_result_gen;
+END_RCPP
+}
 // etsNelderMead
 Rcpp::List etsNelderMead(Rcpp::NumericVector par, const Rcpp::Environment& env, double abstol, double intol, double alpha, double beta, double gamma, int trace, int maxit);
 RcppExport SEXP _forecast_etsNelderMead(SEXP parSEXP, SEXP envSEXP, SEXP abstolSEXP, SEXP intolSEXP, SEXP alphaSEXP, SEXP betaSEXP, SEXP gammaSEXP, SEXP traceSEXP, SEXP maxitSEXP) {
@@ -278,6 +292,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_forecast_calcWTilda", (DL_FUNC) &_forecast_calcWTilda, 2},
     {"_forecast_calcTBATSFaster", (DL_FUNC) &_forecast_calcTBATSFaster, 8},
     {"_forecast_etsTargetFunctionInit", (DL_FUNC) &_forecast_etsTargetFunctionInit, 22},
+    {"_forecast_admissible", (DL_FUNC) &_forecast_admissible, 5},
     {"_forecast_etsNelderMead", (DL_FUNC) &_forecast_etsNelderMead, 9},
     {"_forecast_makeBATSWMatrix", (DL_FUNC) &_forecast_makeBATSWMatrix, 4},
     {"_forecast_makeBATSGMatrix", (DL_FUNC) &_forecast_makeBATSGMatrix, 6},

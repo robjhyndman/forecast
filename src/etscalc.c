@@ -10,6 +10,8 @@
 #define HUGEN 1.0e10
 #define MAX_PERIOD 24
 #define MAX_NMSE 30
+// R_IsNA() is a function call, so only make it for values that are not numbers
+#define IS_NA(x) (isnan(x) && R_IsNA(x))
 
 // Functions called by R
 SEXP etscalc(SEXP y, SEXP x, SEXP m, SEXP error, SEXP trend, SEXP season,
@@ -75,12 +77,12 @@ void etscalc_internal(const double *y, int n, const double *x_init, double *stat
     double f[MAX_NMSE];
     forecast(oldl, oldb, olds, m, trend, season, phi, f, nmse);
     fits[i] = f[0];
-    if (R_IsNA(fits[i])) {
+    if (IS_NA(fits[i])) {
       *lik = NA_REAL;
       return;
     }
 
-    if (R_IsNA(y[i]))
+    if (IS_NA(y[i]))
       e[i] = NA_REAL;
     else if (error == ADD)
       e[i] = y[i] - fits[i];
@@ -90,7 +92,7 @@ void etscalc_internal(const double *y, int n, const double *x_init, double *stat
     for (int j = 0; j < nmse; j++) {
       if (i + j < n) {
         denom[j] += 1.0;
-        const double tmp = R_IsNA(y[i + j]) ? 0.0 : y[i + j] - f[j];
+        const double tmp = IS_NA(y[i + j]) ? 0.0 : y[i + j] - f[j];
         amse[j] = (amse[j] * (denom[j] - 1.0) + (tmp * tmp)) / denom[j];
       }
     }
@@ -107,7 +109,7 @@ void etscalc_internal(const double *y, int n, const double *x_init, double *stat
         memcpy(&states[(trend > NONE) + nstates * (i + 1) + 1], s, m * sizeof(double));
       }
     }
-    if (!R_IsNA(e[i]))
+    if (!IS_NA(e[i]))
       *lik += e[i] * e[i];
     if (error == MULT)
       lik2 += log(fabs(f[0]));
@@ -204,7 +206,7 @@ SEXP etssimulate(SEXP x, SEXP m, SEXP error, SEXP trend, SEXP season,
     // ONE STEP FORECAST
     double f[1];
     forecast(oldl, oldb, olds, m_val, trend_val, season_val, phi_val, f, 1);
-    if (R_IsNA(f[0])) {
+    if (IS_NA(f[0])) {
       for (int k = 0; k < h_val; k++)
         y[k] = NA_REAL;
       UNPROTECT(1);
@@ -317,7 +319,7 @@ static void update(double oldl, double *l, double oldb, double *b,
     q = oldl * phib; // l(t-1)*b(t-1)^phi
   }
   double p;
-  if (R_IsNA(y))
+  if (IS_NA(y))
     p = q;
   else if (season == NONE)
     p = y;
@@ -350,7 +352,7 @@ static void update(double oldl, double *l, double oldb, double *b,
   // NEW SEASON
   if (season > NONE) {
     double t;
-    if (R_IsNA(y))
+    if (IS_NA(y))
       t = olds[m - 1];
     else if (season == ADD)
       t = y - q;
