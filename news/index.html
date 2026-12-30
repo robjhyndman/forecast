@@ -83,6 +83,8 @@
 <code><a href="../reference/forecast.theta_model.html">thetaf()</a></code> and <code><a href="../reference/forecast.theta_model.html">forecast.theta_model()</a></code> now scale the prediction intervals by the seasonal component when the seasonality is multiplicative. Previously the intervals were too wide in low seasons and too narrow in high seasons. The bias adjustment used when <code>biasadj = TRUE</code> is similarly corrected for both forecasts and fitted values (<a href="https://github.com/numero-uno-jpn" class="external-link">@numero-uno-jpn</a>, <a href="https://github.com/robjhyndman/forecast/issues/1357" class="external-link">#1357</a>).</li>
 <li>
 <code><a href="../reference/is.constant.html">is.constant()</a></code> now ignores missing values. As a result, <code><a href="../reference/auto.arima.html">auto.arima()</a></code> gives correct forecasts for constant series and exact linear trends with missing values, rather than zero or flat forecasts, and <code><a href="../reference/forecast.theta_model.html">thetaf()</a></code> no longer errors for constant seasonal series with missing values (<a href="https://github.com/numero-uno-jpn" class="external-link">@numero-uno-jpn</a>, <a href="https://github.com/robjhyndman/forecast/issues/1358" class="external-link">#1358</a>).</li>
+<li>
+<code><a href="../reference/auto.arima.html">auto.arima()</a></code> with <code>truncate</code> now stores the truncated series the model was fitted to. Previously it stored the full series, so drift forecasts did not continue from the end of the data and <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code> and <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> were shorter than the stored series (<a href="https://github.com/sunsided" class="external-link">@sunsided</a>, <a href="https://github.com/robjhyndman/forecast/issues/1345" class="external-link">#1345</a>).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="9.1.0" id="forecast-910">forecast 9.1.0<a class="anchor" aria-label="anchor" href="#forecast-910"></a></h2><p class="text-muted">CRAN release: 2026-12-10</p>
@@ -119,8 +121,6 @@
 <code><a href="../reference/auto.arima.html">auto.arima()</a></code> parallel model search (<code>stepwise = FALSE</code>) now works on Windows (<a href="https://github.com/robjhyndman/forecast/issues/1187" class="external-link">#1187</a>).</li>
 <li>
 <code><a href="../reference/auto.arima.html">auto.arima()</a></code> now truncates <code>xreg</code> together with the series when <code>approximation = TRUE</code> and <code>truncate</code> is set, so model selection no longer fails.</li>
-<li>
-<code><a href="../reference/auto.arima.html">auto.arima()</a></code> with <code>truncate</code> now stores the truncated series the model was fitted to. Previously it stored the full series, so drift forecasts did not continue from the end of the data and <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code> and <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> were shorter than the stored series.</li>
 <li>
 <code><a href="../reference/auto.arima.html">auto.arima()</a></code> stepwise search now searches models without a constant when the null model without one is best.</li>
 <li>

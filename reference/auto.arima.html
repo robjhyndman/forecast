@@ -209,11 +209,12 @@ seasonal period to avoid excessive computation times.</p></dd>
 
 
 <dt id="arg-truncate">truncate<a class="anchor" aria-label="anchor" href="#arg-truncate"></a></dt>
-<dd><p>An integer value indicating how many observations to use in
-model selection. The last <code>truncate</code> values of the series are used to
-select a model when <code>truncate</code> is not <code>NULL</code> and
-<code>approximation = TRUE</code>. All observations are used if either
-<code>truncate = NULL</code> or <code>approximation = FALSE</code>.</p></dd>
+<dd><p>An integer value indicating how many observations to use.
+The last <code>truncate</code> values of the series are used to select and estimate
+the model when <code>truncate</code> is not <code>NULL</code> and <code>approximation = TRUE</code>, and only
+these values are stored in the returned object. The orders of differencing are
+still chosen using all observations. All observations are used throughout if
+either <code>truncate = NULL</code> or <code>approximation = FALSE</code>.</p></dd>
 
 
 <dt id="arg-xreg">xreg<a class="anchor" aria-label="anchor" href="#arg-xreg"></a></dt>

@@ -150,10 +150,12 @@ auto.arima(
 
 - truncate:
 
-  An integer value indicating how many observations to use in model
-  selection. The last `truncate` values of the series are used to select
-  a model when `truncate` is not `NULL` and `approximation = TRUE`. All
-  observations are used if either `truncate = NULL` or
+  An integer value indicating how many observations to use. The last
+  `truncate` values of the series are used to select and estimate the
+  model when `truncate` is not `NULL` and `approximation = TRUE`, and
+  only these values are stored in the returned object. The orders of
+  differencing are still chosen using all observations. All observations
+  are used throughout if either `truncate = NULL` or
   `approximation = FALSE`.
 
 - xreg:
