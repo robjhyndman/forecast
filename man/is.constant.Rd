@@ -10,5 +10,6 @@ is.constant(x)
 \item{x}{Object to be tested.}
 }
 \description{
-Returns true if the object's numerical values do not vary.
+Returns true if the object's numerical values do not vary. Missing values are
+ignored.
 }

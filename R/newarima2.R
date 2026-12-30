@@ -1406,13 +1406,14 @@ checkarima <- function(object) {
 
 #' Is an object constant?
 #'
-#' Returns true if the object's numerical values do not vary.
-#'
+#' Returns true if the object's numerical values do not vary. Missing values are
+#' ignored.
 #'
 #' @param x Object to be tested.
 #' @export
 is.constant <- function(x) {
   x <- as.numeric(x)
+  x <- x[!is.na(x)]
   y <- rep(x[1], length(x))
   isTRUE(all.equal(x, y))
 }

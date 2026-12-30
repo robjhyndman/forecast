@@ -103,3 +103,22 @@ test_that("auto.arima() forecasts a constant series with leading missing values"
   fit <- auto.arima(ts(c(NA, 5, 5, 5, 5, 5)))
   expect_equal(as.numeric(forecast(fit, h = 2)$mean), c(5, 5))
 })
+
+test_that("Missing values are ignored when checking for constant series (#1358)", {
+  expect_true(is.constant(c(NA, 5, NA, 5)))
+  expect_true(is.constant(c(NA, NA)))
+  expect_false(is.constant(c(5, NA, 6)))
+
+  x <- ts(replace(rep(5, 20), 3, NA))
+  fc <- forecast(auto.arima(x), h = 2)
+  expect_equal(as.numeric(fc$mean), c(5, 5))
+  expect_equal(fc$model$sigma2, 0)
+
+  # Constant after differencing
+  x <- ts(replace(5 + 2 * (1:20), 7, NA))
+  expect_equal(as.numeric(forecast(auto.arima(x), h = 2)$mean), c(47, 49))
+
+  x <- ts(replace(rep(5, 48), 5, NA), frequency = 12)
+  expect_warning(fc <- thetaf(x, h = 2), "missing value")
+  expect_equal(as.numeric(fc$mean), c(5, 5))
+})
