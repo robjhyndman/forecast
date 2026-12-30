@@ -1,13 +1,19 @@
 # forecast (development version)
 
 * `ets()` is now more than twice as fast for monthly data, with a smaller gain for quarterly data. Estimates are unchanged except in rare cases, mostly because rounding error no longer rejects valid parameters of seasonal models without a trend (@saif06910).
+* `ses()`, `holt()` and `hw()` with `initial = "simple"`, a Box-Cox transformation and `biasadj = TRUE` no longer return all-`NA` fitted values when some observations are missing (@CustomBooch, #1355).
+* `CV()` now handles `tslm()` models with missing values. Previously it gave an error or used too many observations in the information criteria. The information criteria are also now correct for weighted `tslm()` models (@CustomBooch, #1356).
+* `logLik()`, `AIC()` and `BIC()` no longer return `NA` for `tslm()` models with missing values, and `nobs()` and `extractAIC()` no longer count the missing rows. `extractAIC()` also now allows for the weights in weighted `tslm()` models.
+* `residuals()` with `type = "deviance"` now returns weighted residuals for weighted `tslm()` models, so `deviance()` and `sigma()` give correct results.
 * `arfima()` no longer errors when refitting with `model` to a series with leading or trailing missing values.
+* `bats()` and `tbats()` now store the series as fitted when there are missing values, so forecasts start after the last observation used. Previously only the longest contiguous portion was fitted, but the forecasts and fitted values were dated as if the whole series had been used, and `tbats()` failed for non-seasonal time series (@saif06910, #1354).
 * `forecast.fracdiff()` now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning (@saif06910, #1350).
 * `residuals()` with `type = "response"` now returns residuals on the original scale for `mean_model()` and `rw_model()` models with a Box-Cox transformation, instead of the transformed-scale innovation residuals (@saif06910, #1351).
 * Models now have `fc_model` as the last element of their class vector rather than the first, so methods for specific model classes take precedence over `fc_model` methods.
 * `residuals()` for `arfima()` models with `type = "response"` now supports multi-step residuals via `h`, which was previously ignored.
 * `residuals()` for `nnetar()` models with a Box-Cox transformation now returns a single series of innovation residuals, averaged over the fitted networks, instead of a matrix with one column per network. As a result, `checkresiduals()` no longer errors for these models, and their prediction intervals are narrower, consistent with models without a transformation.
 * `residuals()` for `spline_model()` models and their forecasts now has three types: `"innovation"` (standardized one-step forecast errors), `"response"` (observations minus one-step forecasts) and `"smooth"` (observations minus the fitted smoothing spline). Previously, the innovation residuals of models without a Box-Cox transformation, and all response residuals, were the smooth residuals.
+* `thetaf()` and `forecast.theta_model()` now scale the prediction intervals by the seasonal component when the seasonality is multiplicative. Previously the intervals were too wide in low seasons and too narrow in high seasons. The bias adjustment used when `biasadj = TRUE` is similarly corrected for both forecasts and fitted values (@numero-uno-jpn, #1357).
 
 # forecast 9.1.0
 

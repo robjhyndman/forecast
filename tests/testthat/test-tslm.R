@@ -263,3 +263,56 @@ test_that("tslm with string formula", {
   fit <- tslm("USAccDeaths ~ trend + season")
   expect_s3_class(fit, "tslm")
 })
+
+test_that("CV() matches lm() when tslm() is fitted with missing values", {
+  internal <- leading <- AirPassengers
+  internal[20:25] <- NA
+  leading[1:15] <- NA
+  for (y in list(internal, leading)) {
+    df <- data.frame(y = c(y), trend = seq_along(y), season = factor(cycle(y)))
+    expect_equal(
+      CV(tslm(y ~ trend + season)),
+      CV(lm(y ~ trend + season, data = df))
+    )
+  }
+})
+
+test_that("logLik(), nobs() and extractAIC() match lm() when tslm() is fitted with missing values", {
+  internal <- leading <- AirPassengers
+  internal[20:25] <- NA
+  leading[1:15] <- NA
+  w <- rep(0:2, 48)
+  for (y in list(AirPassengers, internal, leading)) {
+    df <- data.frame(y = c(y), trend = seq_along(y), season = factor(cycle(y)))
+    fits <- list(
+      list(tslm(y ~ trend + season), lm(y ~ trend + season, data = df)),
+      list(
+        tslm(y ~ trend + season, weights = w),
+        lm(y ~ trend + season, data = df, weights = w)
+      )
+    )
+    for (fit in fits) {
+      for (fn in list(logLik, nobs, AIC, BIC, extractAIC)) {
+        expect_equal(fn(fit[[1]]), fn(fit[[2]]))
+      }
+      expect_equal(logLik(fit[[1]], REML = TRUE), logLik(fit[[2]], REML = TRUE))
+    }
+  }
+})
+
+test_that("deviance residuals of weighted tslm() models match lm()", {
+  w <- rep(0:2, 48)
+  y_na <- AirPassengers
+  y_na[20:25] <- NA
+  for (y in list(AirPassengers, y_na)) {
+    df <- data.frame(y = c(y), trend = seq_along(y))
+    fit <- tslm(y ~ trend, weights = w)
+    fit_lm <- lm(y ~ trend, data = df, weights = w, na.action = na.exclude)
+    res <- residuals(fit, type = "deviance")
+    expect_equal(tsp(res), tsp(AirPassengers))
+    expect_equal(c(res), residuals(fit_lm, type = "deviance"))
+    expect_equal(deviance(fit), deviance(fit_lm))
+    expect_equal(sigma(fit), sigma(fit_lm))
+    expect_equal(residuals(fit), fit$residuals)
+  }
+})
