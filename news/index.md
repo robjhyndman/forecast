@@ -5,8 +5,10 @@
 - [`ses()`](https://pkg.robjhyndman.com/forecast/reference/ses.md),
   [`holt()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) and
   [`hw()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) with
-  `initial = "simple"` and `biasadj = TRUE` no longer return all-`NA`
-  fitted values when some observations are missing.
+  `initial = "simple"`, a Box-Cox transformation and `biasadj = TRUE` no
+  longer return all-`NA` fitted values when some observations are
+  missing ([@CustomBooch](https://github.com/CustomBooch),
+  [\#1355](https://github.com/robjhyndman/forecast/issues/1355)).
 - [`arfima()`](https://pkg.robjhyndman.com/forecast/reference/arfima.md)
   no longer errors when refitting with `model` to a series with leading
   or trailing missing values.
