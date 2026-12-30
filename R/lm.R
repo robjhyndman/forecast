@@ -497,6 +497,29 @@ summary.tslm <- function(object, ...) {
   NextMethod()
 }
 
+# Convert a tslm object to an lm object, without the missing residuals that
+# tslm() keeps but the lm methods expect to have been removed
+tslm_to_lm <- function(object) {
+  object$residuals <- na.omit(as.numeric(object$residuals))
+  class(object) <- "lm"
+  object
+}
+
+#' @export
+logLik.tslm <- function(object, ...) {
+  logLik(tslm_to_lm(object), ...)
+}
+
+#' @export
+nobs.tslm <- function(object, ...) {
+  nobs(tslm_to_lm(object), ...)
+}
+
+#' @export
+extractAIC.tslm <- function(fit, scale = 0, k = 2, ...) {
+  extractAIC(tslm_to_lm(fit), scale = scale, k = k, ...)
+}
+
 # Compute cross-validation and information criteria from a linear model
 
 #' Cross-validation statistic
@@ -524,9 +547,7 @@ CV <- function(obj) {
   }
   adjr2 <- summary(obj)$adj.r.squared
   if (inherits(obj, "tslm")) {
-    # tslm() keeps missing residuals, while the lm methods expect them removed
-    obj$residuals <- na.omit(as.numeric(obj$residuals))
-    class(obj) <- "lm"
+    obj <- tslm_to_lm(obj)
   }
   n <- length(obj$residuals)
   k <- extractAIC(obj)[1] - 1 # number of predictors (constant removed)

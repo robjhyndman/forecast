@@ -276,3 +276,26 @@ test_that("CV() matches lm() when tslm() is fitted with missing values", {
     )
   }
 })
+
+test_that("logLik(), nobs() and extractAIC() match lm() when tslm() is fitted with missing values", {
+  internal <- leading <- AirPassengers
+  internal[20:25] <- NA
+  leading[1:15] <- NA
+  w <- rep(0:2, 48)
+  for (y in list(AirPassengers, internal, leading)) {
+    df <- data.frame(y = c(y), trend = seq_along(y), season = factor(cycle(y)))
+    fits <- list(
+      list(tslm(y ~ trend + season), lm(y ~ trend + season, data = df)),
+      list(
+        tslm(y ~ trend + season, weights = w),
+        lm(y ~ trend + season, data = df, weights = w)
+      )
+    )
+    for (fit in fits) {
+      for (fn in list(logLik, nobs, AIC, BIC, extractAIC)) {
+        expect_equal(fn(fit[[1]]), fn(fit[[2]]))
+      }
+      expect_equal(logLik(fit[[1]], REML = TRUE), logLik(fit[[2]], REML = TRUE))
+    }
+  }
+})
