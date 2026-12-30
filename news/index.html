@@ -53,6 +53,8 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="forecast-development-version">forecast (development version)<a class="anchor" aria-label="anchor" href="#forecast-development-version"></a></h2>
 <ul><li>
+<code><a href="../reference/ses.html">ses()</a></code>, <code><a href="../reference/ses.html">holt()</a></code> and <code><a href="../reference/ses.html">hw()</a></code> with <code>initial = "simple"</code> and <code>biasadj = TRUE</code> no longer return all-<code>NA</code> fitted values when some observations are missing.</li>
+<li>
 <code><a href="../reference/arfima.html">arfima()</a></code> no longer errors when refitting with <code>model</code> to a series with leading or trailing missing values.</li>
 <li>
 <code><a href="../reference/bats.html">bats()</a></code> and <code><a href="../reference/tbats.html">tbats()</a></code> now store the series as fitted when there are missing values, so forecasts start after the last observation used. Previously only the longest contiguous portion was fitted, but the forecasts and fitted values were dated as if the whole series had been used, and <code><a href="../reference/tbats.html">tbats()</a></code> failed for non-seasonal time series (<a href="https://github.com/saif06910" class="external-link">@saif06910</a>, <a href="https://github.com/robjhyndman/forecast/issues/1354" class="external-link">#1354</a>).</li>

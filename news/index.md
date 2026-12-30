@@ -2,6 +2,11 @@
 
 ## forecast (development version)
 
+- [`ses()`](https://pkg.robjhyndman.com/forecast/reference/ses.md),
+  [`holt()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) and
+  [`hw()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) with
+  `initial = "simple"` and `biasadj = TRUE` no longer return all-`NA`
+  fitted values when some observations are missing.
 - [`arfima()`](https://pkg.robjhyndman.com/forecast/reference/arfima.md)
   no longer errors when refitting with `model` to a series with leading
   or trailing missing values.
