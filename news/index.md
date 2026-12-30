@@ -9,6 +9,15 @@
   longer return all-`NA` fitted values when some observations are
   missing ([@CustomBooch](https://github.com/CustomBooch),
   [\#1355](https://github.com/robjhyndman/forecast/issues/1355)).
+- [`CV()`](https://pkg.robjhyndman.com/forecast/reference/CV.md) now
+  handles
+  [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
+  models with missing values. Previously it gave an error or used too
+  many observations in the information criteria. The information
+  criteria are also now correct for weighted
+  [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
+  models ([@CustomBooch](https://github.com/CustomBooch),
+  [\#1356](https://github.com/robjhyndman/forecast/issues/1356)).
 - [`arfima()`](https://pkg.robjhyndman.com/forecast/reference/arfima.md)
   no longer errors when refitting with `model` to a series with leading
   or trailing missing values.
