@@ -85,6 +85,16 @@
   fitted smoothing spline). Previously, the innovation residuals of
   models without a Box-Cox transformation, and all response residuals,
   were the smooth residuals.
+- [`thetaf()`](https://pkg.robjhyndman.com/forecast/reference/forecast.theta_model.md)
+  and
+  [`forecast.theta_model()`](https://pkg.robjhyndman.com/forecast/reference/forecast.theta_model.md)
+  now scale the prediction intervals by the seasonal component when the
+  seasonality is multiplicative. Previously the intervals were too wide
+  in low seasons and too narrow in high seasons. The bias adjustment
+  used when `biasadj = TRUE` is similarly corrected for both forecasts
+  and fitted values
+  ([@numero-uno-jpn](https://github.com/numero-uno-jpn),
+  [\#1357](https://github.com/robjhyndman/forecast/issues/1357)).
 
 ## forecast 9.1.0
 
