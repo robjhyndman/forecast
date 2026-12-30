@@ -1,6 +1,7 @@
 # Is an object constant?
 
-Returns true if the object's numerical values do not vary.
+Returns true if the object's numerical values do not vary. Missing
+values are ignored.
 
 ## Usage
 

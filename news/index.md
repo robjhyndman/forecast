@@ -95,6 +95,15 @@
   and fitted values
   ([@numero-uno-jpn](https://github.com/numero-uno-jpn),
   [\#1357](https://github.com/robjhyndman/forecast/issues/1357)).
+- [`is.constant()`](https://pkg.robjhyndman.com/forecast/reference/is.constant.md)
+  now ignores missing values. As a result,
+  [`auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.md)
+  gives correct forecasts for constant series and exact linear trends
+  with missing values, rather than zero or flat forecasts, and
+  [`thetaf()`](https://pkg.robjhyndman.com/forecast/reference/forecast.theta_model.md)
+  no longer errors for constant seasonal series with missing values
+  ([@numero-uno-jpn](https://github.com/numero-uno-jpn),
+  [\#1358](https://github.com/robjhyndman/forecast/issues/1358)).
 
 ## forecast 9.1.0
 
