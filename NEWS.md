@@ -1,6 +1,7 @@
 # forecast (development version)
 
 * `ses()`, `holt()` and `hw()` with `initial = "simple"`, a Box-Cox transformation and `biasadj = TRUE` no longer return all-`NA` fitted values when some observations are missing (@CustomBooch, #1355).
+* `CV()` now handles `tslm()` models with missing values. Previously it gave an error or used too many observations in the information criteria. The information criteria are also now correct for weighted `tslm()` models (@CustomBooch, #1356).
 * `arfima()` no longer errors when refitting with `model` to a series with leading or trailing missing values.
 * `bats()` and `tbats()` now store the series as fitted when there are missing values, so forecasts start after the last observation used. Previously only the longest contiguous portion was fitted, but the forecasts and fitted values were dated as if the whole series had been used, and `tbats()` failed for non-seasonal time series (@saif06910, #1354).
 * `forecast.fracdiff()` now gives correct forecasts when the series has leading missing values. Previously the length of the untrimmed series was used, giving wrong forecasts and a warning (@saif06910, #1350).

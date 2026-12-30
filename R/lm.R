@@ -522,13 +522,18 @@ CV <- function(obj) {
   if (!inherits(obj, "lm")) {
     stop("`obj` must be an `lm` object.")
   }
+  adjr2 <- summary(obj)$adj.r.squared
+  if (inherits(obj, "tslm")) {
+    # tslm() keeps missing residuals, while the lm methods expect them removed
+    obj$residuals <- na.omit(as.numeric(obj$residuals))
+    class(obj) <- "lm"
+  }
   n <- length(obj$residuals)
   k <- extractAIC(obj)[1] - 1 # number of predictors (constant removed)
   aic <- extractAIC(obj)[2] + 2 # add 2 for the variance estimate
   aicc <- aic + 2 * (k + 2) * (k + 3) / (n - k - 3)
   bic <- aic + (k + 2) * (log(n) - 2)
   cv <- mean((residuals(obj) / (1 - hatvalues(obj)))^2, na.rm = TRUE)
-  adjr2 <- summary(obj)$adj.r.squared
   out <- c(cv, aic, aicc, bic, adjr2)
   names(out) <- c("CV", "AIC", "AICc", "BIC", "AdjR2")
   out
