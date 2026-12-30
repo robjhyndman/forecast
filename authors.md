@@ -38,8 +38,6 @@
 
 - **Daniele Girolimetto**. Contributor.
 
-- **Ross Ihaka**. Contributor, copyright holder.
-
 - **R Core Team**. Contributor, copyright holder.
 
 - **Daniel Reid**. Contributor.

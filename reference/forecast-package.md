@@ -52,8 +52,6 @@ Other contributors:
 
 - Daniele Girolimetto \[contributor\]
 
-- Ross Ihaka \[contributor, copyright holder\]
-
 - R Core Team \[contributor, copyright holder\]
 
 - Daniel Reid \[contributor\]

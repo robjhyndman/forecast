@@ -53,6 +53,10 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="forecast-development-version">forecast (development version)<a class="anchor" aria-label="anchor" href="#forecast-development-version"></a></h2>
 <ul><li>
+<code><a href="../reference/ets.html">ets()</a></code> is now more than twice as fast for monthly data, with a smaller gain for quarterly data. Very small changes in estimates occur for some short series, mostly because rounding error no longer rejects valid parameters of seasonal models without a trend (<a href="https://github.com/saif06910" class="external-link">@saif06910</a>, <a href="https://github.com/robjhyndman/forecast/issues/1353" class="external-link">#1353</a>).</li>
+<li>
+<code><a href="../reference/ets.html">ets()</a></code> with <code>bounds = "admissible"</code> now considers seasonal models without a trend for quarterly data. Previously their starting values were wrongly rejected due to rounding error (<a href="https://github.com/robjhyndman/forecast/issues/1353" class="external-link">#1353</a>).</li>
+<li>
 <code><a href="../reference/ses.html">ses()</a></code>, <code><a href="../reference/ses.html">holt()</a></code> and <code><a href="../reference/ses.html">hw()</a></code> with <code>initial = "simple"</code>, a Box-Cox transformation and <code>biasadj = TRUE</code> no longer return all-<code>NA</code> fitted values when some observations are missing (<a href="https://github.com/CustomBooch" class="external-link">@CustomBooch</a>, <a href="https://github.com/robjhyndman/forecast/issues/1355" class="external-link">#1355</a>).</li>
 <li>
 <code><a href="../reference/CV.html">CV()</a></code> now handles <code><a href="../reference/tslm.html">tslm()</a></code> models with missing values. Previously it gave an error or used too many observations in the information criteria. The information criteria are also now correct for weighted <code><a href="../reference/tslm.html">tslm()</a></code> models (<a href="https://github.com/CustomBooch" class="external-link">@CustomBooch</a>, <a href="https://github.com/robjhyndman/forecast/issues/1356" class="external-link">#1356</a>).</li>
