@@ -18,6 +18,23 @@
   [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
   models ([@CustomBooch](https://github.com/CustomBooch),
   [\#1356](https://github.com/robjhyndman/forecast/issues/1356)).
+- [`logLik()`](https://rdrr.io/r/stats/logLik.html),
+  [`AIC()`](https://rdrr.io/r/stats/AIC.html) and
+  [`BIC()`](https://rdrr.io/r/stats/AIC.html) no longer return `NA` for
+  [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
+  models with missing values, and
+  [`nobs()`](https://rdrr.io/r/stats/nobs.html) and
+  [`extractAIC()`](https://rdrr.io/r/stats/extractAIC.html) no longer
+  count the missing rows.
+  [`extractAIC()`](https://rdrr.io/r/stats/extractAIC.html) also now
+  allows for the weights in weighted
+  [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
+  models.
+- [`residuals()`](https://rdrr.io/r/stats/residuals.html) with
+  `type = "deviance"` now returns weighted residuals for weighted
+  [`tslm()`](https://pkg.robjhyndman.com/forecast/reference/tslm.md)
+  models, so [`deviance()`](https://rdrr.io/r/stats/deviance.html) and
+  [`sigma()`](https://rdrr.io/r/stats/sigma.html) give correct results.
 - [`arfima()`](https://pkg.robjhyndman.com/forecast/reference/arfima.md)
   no longer errors when refitting with `model` to a series with leading
   or trailing missing values.

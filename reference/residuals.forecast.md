@@ -62,7 +62,9 @@ residuals(object, type = c("innovation", "response", "smooth"), ...)
   (`residuals.Arima`) is equal to the response variable minus the linear
   combination of predictors. A `smooth` residual from a spline model
   (`residuals.spline_model`) is equal to the observation minus the
-  smoothing spline.
+  smoothing spline. A `deviance` residual from a `tslm` model is the
+  innovation residual multiplied by the square root of its weight, if
+  weights were used.
 
 - ...:
 
