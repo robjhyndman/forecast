@@ -29,7 +29,7 @@
 #' If `object` is of class `forecast`, then the function will return
 #' `object$residuals` if it exists, otherwise it returns the differences between
 #' the observations and their fitted values.
-#' @param type Type of residual. The `innovation` residuals are estimates of the innovations in the model; these should look like white noise for a well-fitted model. The `response` residuals are equal to the observation minus its fitted value. For many models, `innovation` and `response` residuals will be identical, but not if there has been a transformation used, or for an ETS model with multiplicative errors. A `regression` residual from a dynamic regression model (`residuals.Arima`) is equal to the response variable minus the linear combination of predictors. A `smooth` residual from a spline model (`residuals.spline_model`) is equal to the observation minus the smoothing spline.
+#' @param type Type of residual. The `innovation` residuals are estimates of the innovations in the model; these should look like white noise for a well-fitted model. The `response` residuals are equal to the observation minus its fitted value. For many models, `innovation` and `response` residuals will be identical, but not if there has been a transformation used, or for an ETS model with multiplicative errors. A `regression` residual from a dynamic regression model (`residuals.Arima`) is equal to the response variable minus the linear combination of predictors. A `smooth` residual from a spline model (`residuals.spline_model`) is equal to the observation minus the smoothing spline. A `deviance` residual from a `tslm` model is the innovation residual multiplied by the square root of its weight, if weights were used.
 #' @param h If `type = "response"`, then the fitted values are computed for
 #' `h`-step forecasts.
 #' @param ... Other arguments not used.
@@ -192,7 +192,9 @@ residuals.tslm <- function(
   ...
 ) {
   type <- match.arg(type)
-  if (type %in% c("innovation", "deviance")) {
+  if (type == "deviance" && !is.null(object$weights)) {
+    object$residuals * sqrt(naresid(object$na.action, object$weights))
+  } else if (type %in% c("innovation", "deviance")) {
     object$residuals
   } else {
     getResponse(object) - fitted(object)

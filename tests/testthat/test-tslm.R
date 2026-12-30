@@ -299,3 +299,20 @@ test_that("logLik(), nobs() and extractAIC() match lm() when tslm() is fitted wi
     }
   }
 })
+
+test_that("deviance residuals of weighted tslm() models match lm()", {
+  w <- rep(0:2, 48)
+  y_na <- AirPassengers
+  y_na[20:25] <- NA
+  for (y in list(AirPassengers, y_na)) {
+    df <- data.frame(y = c(y), trend = seq_along(y))
+    fit <- tslm(y ~ trend, weights = w)
+    fit_lm <- lm(y ~ trend, data = df, weights = w, na.action = na.exclude)
+    res <- residuals(fit, type = "deviance")
+    expect_equal(tsp(res), tsp(AirPassengers))
+    expect_equal(c(res), residuals(fit_lm, type = "deviance"))
+    expect_equal(deviance(fit), deviance(fit_lm))
+    expect_equal(sigma(fit), sigma(fit_lm))
+    expect_equal(residuals(fit), fit$residuals)
+  }
+})
