@@ -16,6 +16,7 @@
 * `residuals()` for `spline_model()` models and their forecasts now has three types: `"innovation"` (standardized one-step forecast errors), `"response"` (observations minus one-step forecasts) and `"smooth"` (observations minus the fitted smoothing spline). Previously, the innovation residuals of models without a Box-Cox transformation, and all response residuals, were the smooth residuals.
 * `thetaf()` and `forecast.theta_model()` now scale the prediction intervals by the seasonal component when the seasonality is multiplicative. Previously the intervals were too wide in low seasons and too narrow in high seasons. The bias adjustment used when `biasadj = TRUE` is similarly corrected for both forecasts and fitted values (@numero-uno-jpn, #1357).
 * `is.constant()` now ignores missing values. As a result, `auto.arima()` gives correct forecasts for constant series and exact linear trends with missing values, rather than zero or flat forecasts, and `thetaf()` no longer errors for constant seasonal series with missing values (@numero-uno-jpn, #1358).
+* `auto.arima()` with `truncate` now stores the truncated series the model was fitted to. Previously it stored the full series, so drift forecasts did not continue from the end of the data and `fitted()` and `residuals()` were shorter than the stored series (@sunsided, #1345).
 
 # forecast 9.1.0
 
@@ -38,7 +39,6 @@
 * `auto.arima()` now stores the series without leading missing values, as fitted. Previously drift forecasts were shifted by the number of leading `NA`s, constant series forecast `NA`, and refitting with `Arima(model = )` failed.
 * `auto.arima()` parallel model search (`stepwise = FALSE`) now works on Windows (#1187).
 * `auto.arima()` now truncates `xreg` together with the series when `approximation = TRUE` and `truncate` is set, so model selection no longer fails.
-* `auto.arima()` with `truncate` now stores the truncated series the model was fitted to. Previously it stored the full series, so drift forecasts did not continue from the end of the data and `fitted()` and `residuals()` were shorter than the stored series.
 * `auto.arima()` stepwise search now searches models without a constant when the null model without one is best.
 * `autolayer()` now labels an unnamed `msts` series with the name of the object instead of "NULL".
 * `autolayer()` for `mts` and `mforecast` objects no longer errors when arguments are local variables.
