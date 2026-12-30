@@ -101,11 +101,12 @@ seasonal period to avoid excessive computation times.}
     values) is to use conditional-sum-of-squares to find starting
     values, then maximum likelihood.  Can be abbreviated.}
 
-\item{truncate}{An integer value indicating how many observations to use in
-model selection. The last \code{truncate} values of the series are used to
-select a model when \code{truncate} is not \code{NULL} and
-\code{approximation = TRUE}. All observations are used if either
-\code{truncate = NULL} or \code{approximation = FALSE}.}
+\item{truncate}{An integer value indicating how many observations to use.
+The last \code{truncate} values of the series are used to select and estimate
+the model when \code{truncate} is not \code{NULL} and \code{approximation = TRUE}, and only
+these values are stored in the returned object. The orders of differencing are
+still chosen using all observations. All observations are used throughout if
+either \code{truncate = NULL} or \code{approximation = FALSE}.}
 
 \item{xreg}{Optionally, a numerical vector or matrix of external regressors,
 which must have the same number of rows as \code{y}. It should not be a data frame.}

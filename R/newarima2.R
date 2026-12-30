@@ -46,11 +46,12 @@
 #' approximated. The final model is still computed using maximum likelihood
 #' estimation. Approximation should be used for long time series or a high
 #' seasonal period to avoid excessive computation times.
-#' @param truncate An integer value indicating how many observations to use in
-#' model selection. The last `truncate` values of the series are used to
-#' select a model when `truncate` is not `NULL` and
-#' `approximation = TRUE`. All observations are used if either
-#' `truncate = NULL` or `approximation = FALSE`.
+#' @param truncate An integer value indicating how many observations to use.
+#' The last `truncate` values of the series are used to select and estimate
+#' the model when `truncate` is not `NULL` and `approximation = TRUE`, and only
+#' these values are stored in the returned object. The orders of differencing are
+#' still chosen using all observations. All observations are used throughout if
+#' either `truncate = NULL` or `approximation = FALSE`.
 #' @param test Type of unit root test to use. See [ndiffs()] for details.
 #' @param test.args Additional arguments to be passed to the unit root test.
 #' @param seasonal.test This determines which method is used to select the number of seasonal differences.
