@@ -155,7 +155,8 @@ bool EtsTargetFunction::check_params() {
     }
   }
   if (bounds != "usual") {
-    if (!admissible()) return false;
+    if (!is_admissible(alpha, beta, gamma, phi, m, optBeta || givenBeta, optGamma || givenGamma))
+      return false;
   }
   return true;
 }
@@ -177,20 +178,23 @@ static bool roots_within(std::vector<double> p, double radius) {
   return true;
 }
 
-bool EtsTargetFunction::admissible() {
+// Are the parameters in the admissible region? Also called from R to check the
+// starting values, so that they are subject to the same test as the optimizer.
+bool is_admissible(double alpha, double beta, double gamma, double phi, int m,
+                   bool has_beta, bool has_gamma) {
   if (phi < 0 || phi > 1 + 1e-8) return false;
 
   // If gamma was set by the user or it is optimized, the bounds need to be
   // enforced
-  if (!optGamma && !givenGamma) {
+  if (!has_gamma) {
     if (alpha < 1 - 1 / phi || alpha > 1 + 1 / phi) return false;
 
-    if (optBeta || givenBeta) {
+    if (has_beta) {
       if (beta < alpha * (phi - 1) || beta > (1 + phi) * (2 - alpha))
         return false;
     }
   } else if (m > 1) {  // Seasonal model
-    if (!optBeta && !givenBeta) beta = 0;
+    if (!has_beta) beta = 0;
 
     // max(1-1/phi-alpha,0)
     const double d = 1 - 1 / phi - alpha;

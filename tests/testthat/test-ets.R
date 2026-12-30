@@ -188,3 +188,70 @@ test_that("ets() checks the class of model", {
     ets(cbind(lh, lh), model = Arima(lh))
   })
 })
+
+test_that("admissible() agrees with the roots of the characteristic equation", {
+  # Largest root, after removing the root at 1 when there is no trend
+  max_root <- function(alpha, beta, gamma, phi, m) {
+    p <- if (is.null(beta)) {
+      c(alpha + gamma - 1, rep(alpha, m - 1), 1)
+    } else {
+      theta <- alpha + beta - alpha * phi
+      c(
+        phi * (1 - alpha - gamma),
+        theta + gamma - 1,
+        rep(theta, m - 2),
+        alpha + beta - phi,
+        1
+      )
+    }
+    max(Mod(polyroot(p)))
+  }
+  grid <- expand.grid(
+    alpha = seq(0.05, 1.45, by = 0.2),
+    gamma = seq(0.05, 1.45, by = 0.2),
+    m = c(2, 4, 7, 12, 24)
+  )
+  trends <- list(
+    list(beta = NULL, phi = 1),
+    list(beta = 0.1, phi = 1),
+    list(beta = 0.1, phi = 0.9)
+  )
+  for (tr in trends) {
+    root <- mapply(
+      \(alpha, gamma, m) max_root(alpha, tr$beta, gamma, tr$phi, m),
+      grid$alpha,
+      grid$gamma,
+      grid$m
+    )
+    ok <- mapply(
+      \(alpha, gamma, m) admissible(alpha, tr$beta, gamma, tr$phi, m),
+      grid$alpha,
+      grid$gamma,
+      grid$m
+    )
+    clear <- abs(root - 1) > 1e-8
+    expect_true(any(ok) && !all(ok))
+    expect_identical(ok[clear], root[clear] < 1)
+  }
+
+  # Close to the boundary
+  for (m in c(4, 7, 12)) {
+    edge <- uniroot(
+      \(alpha) max_root(alpha, 0.1, 0.5, 0.9, m) - 1,
+      c(0.5, 2),
+      tol = 1e-12
+    )$root
+    expect_true(admissible(edge - 1e-6, 0.1, 0.5, 0.9, m))
+    expect_false(admissible(edge + 1e-6, 0.1, 0.5, 0.9, m))
+  }
+})
+
+test_that("ets() with admissible bounds fits seasonal models without a trend", {
+  # Rounding error in the root at 1 used to reject the quarterly starting values
+  expect_true(admissible(5e-5, NULL, 5e-5, NULL, 4))
+  for (model in c("ANA", "MNM")) {
+    fit <- ets(UKgas, model = model, bounds = "admissible")
+    expect_identical(paste(fit$components[1:3], collapse = ""), model)
+    expect_true(is.finite(fit$loglik))
+  }
+})

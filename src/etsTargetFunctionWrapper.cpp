@@ -46,6 +46,19 @@ Rcpp::Environment etsTargetFunctionInit(const Rcpp::NumericVector &y,
   return rho;
 }
 
+// [[Rcpp::export(rng = false)]]
+bool admissible(double alpha,
+                const Rcpp::Nullable<double> &beta,
+                const Rcpp::Nullable<double> &gamma,
+                const Rcpp::Nullable<double> &phi,
+                int m) {
+  return is_admissible(alpha,
+                       beta.isNotNull() ? Rcpp::as<double>(beta) : 0,
+                       gamma.isNotNull() ? Rcpp::as<double>(gamma) : 0,
+                       phi.isNotNull() ? Rcpp::as<double>(phi) : 1,
+                       m, beta.isNotNull(), gamma.isNotNull());
+}
+
 static double targetFunctionEtsNelderMead(int n, double *par, void *ex) {
   EtsTargetFunction* sp = static_cast<EtsTargetFunction*>(ex);
   sp->eval(par, n);

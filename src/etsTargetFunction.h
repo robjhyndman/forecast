@@ -9,6 +9,9 @@ void etscalc_internal(const double *y, int n, const double *x_init, double *stat
 
 }
 
+bool is_admissible(double alpha, double beta, double gamma, double phi, int m,
+  bool has_beta, bool has_gamma);
+
 class EtsTargetFunction {
 
 public:
@@ -28,7 +31,6 @@ public:
 private:
 
 	bool check_params();
-	bool admissible();
 
 	std::vector<double> par;
 	std::vector<double> y;
