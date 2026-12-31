@@ -19,6 +19,7 @@
 * `auto.arima()` with `truncate` now stores the truncated series the model was fitted to. Previously it stored the full series, so drift forecasts did not continue from the end of the data and `fitted()` and `residuals()` were shorter than the stored series (@sunsided, #1345).
 * `holt()` and `hw()` with `initial = "simple"`, and `ets()` for very short series, now use the `ets()` form of `beta`, which must not be greater than `alpha`. Previously `beta` was the parameter used by `HoltWinters()`, so supplied values had a different meaning from `initial = "optimal"`, and prediction intervals were too wide. To reproduce earlier point forecasts, replace `beta` with `alpha * beta` (@numero-uno-jpn, #1359).
 * `holt()` and `hw()` with `initial = "simple"`, and `ets()` for very short series, no longer fail when rounding error puts an estimated smoothing parameter just outside the unit interval. Previously `ets()` could drop the seasonal or trend component as a result.
+* `InvBoxCox()` with `biasadj = TRUE` now gives correct results for negative back-transformed values. Previously the adjustment had the wrong sign or gave `NaN`, which also affected forecasts and fitted values (@numero-uno-jpn, #1360).
 
 # forecast 9.1.0
 

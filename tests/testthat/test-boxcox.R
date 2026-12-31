@@ -94,3 +94,14 @@ test_that("forecasts with h = 1 and lambda have no stray attributes", {
   fc <- rwf(Nile, h = 1, lambda = 0, biasadj = TRUE)
   expect_named(attributes(fc$mean), c("tsp", "class"), ignore.order = TRUE)
 })
+
+test_that("InvBoxCox() bias adjustment is correct for negative values (#1360)", {
+  z <- qnorm(ppoints(1e5), -3, sqrt(0.1))
+  for (lambda in c(0.5, 0.8, 1.5)) {
+    expect_equal(
+      InvBoxCox(-3, lambda, biasadj = TRUE, fvar = 0.1),
+      mean(InvBoxCox(z, lambda)),
+      tolerance = 1e-3
+    )
+  }
+})

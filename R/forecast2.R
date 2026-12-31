@@ -101,7 +101,7 @@ InvBoxCox <- function(x, lambda, biasadj = FALSE, fvar = NULL) {
       fvar <- diag(fvar)
     }
     out <- out *
-      (1 + 0.5 * as.numeric(fvar) * (1 - lambda) / (out)^(2 * lambda))
+      (1 + 0.5 * as.numeric(fvar) * (1 - lambda) / abs(out)^(2 * lambda))
   }
   # Ops.ts() names the result of arithmetic on two single-value series
   if (is.ts(out) && length(out) == 1L) {
