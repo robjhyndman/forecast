@@ -60,6 +60,12 @@
   failed for non-seasonal time series
   ([@saif06910](https://github.com/saif06910),
   [\#1354](https://github.com/robjhyndman/forecast/issues/1354)).
+- [`forecast.Arima()`](https://pkg.robjhyndman.com/forecast/reference/forecast.Arima.md)
+  is now about 100 times faster with `simulate = TRUE` or
+  `bootstrap = TRUE`, as all sample paths are now computed together. For
+  a given seed, the prediction intervals are unchanged apart from
+  rounding error ([@saif06910](https://github.com/saif06910),
+  [\#1362](https://github.com/robjhyndman/forecast/issues/1362)).
 - [`forecast.fracdiff()`](https://pkg.robjhyndman.com/forecast/reference/forecast.Arima.md)
   now gives correct forecasts when the series has leading missing
   values. Previously the length of the untrimmed series was used, giving
