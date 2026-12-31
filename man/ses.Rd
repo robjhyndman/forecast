@@ -96,7 +96,9 @@ and fitted values.}
 Otherwise, the trend is (locally) linear.}
 
 \item{beta}{Value of smoothing parameter for the trend. If \code{NULL}, it
-will be estimated.}
+will be estimated. This is the \code{\link[=ets]{ets()}} parameter, which must not be greater
+than \code{alpha}. It is equal to \code{alpha * beta} in terms of the parameters of
+\code{\link[stats:HoltWinters]{stats::HoltWinters()}}.}
 
 \item{phi}{Value of damping parameter if \code{damped = TRUE}. If \code{NULL},
 it will be estimated.}

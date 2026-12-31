@@ -38,6 +38,9 @@ HoltWintersZZ <- function(
   ) {
     stop("`alpha`, `beta` and `gamma` must be within the unit interval.")
   }
+  if (!is.null(alpha) && !is.null(beta) && beta > alpha) {
+    stop("`beta` must not be greater than `alpha`.")
+  }
   if (
     (is.null(gamma) || gamma > 0) &&
       (seasonal == "multiplicative" && any(x <= 0))
@@ -74,7 +77,8 @@ HoltWintersZZ <- function(
   }
 
   # initialise smoothing parameters
-  lower <- c(0, 0, 0, 0)
+  # When beta is estimated, beta / alpha is optimized over [0, 1]
+  lower <- c(beta %||% 0, 0, 0, 0)
   upper <- c(1, 1, 1, 1)
 
   if (isFALSE(beta)) {
@@ -115,7 +119,7 @@ HoltWintersZZ <- function(
       alpha <- p[1L]
     }
     if (select[2]) {
-      beta <- p[1L + select[1]]
+      beta <- alpha * p[1L + select[1]]
     }
     if (select[3]) {
       gamma <- p[1L + select[1] + select[2]]
@@ -162,7 +166,7 @@ HoltWintersZZ <- function(
       alpha <- sol$par[1L]
     }
     if (select[2]) {
-      beta <- sol$par[1L + select[1]]
+      beta <- alpha * sol$par[1L + select[1]]
     }
     if (select[3]) {
       gamma <- sol$par[1L + select[1] + select[2]]
@@ -346,10 +350,10 @@ zzhw <- function(
     }
     if (!exponential) {
       level[i] <- lastlevel + phi * lasttrend + alpha * ladjust
-      trend[i] <- beta * (level[i] - lastlevel) + (1 - beta) * phi * lasttrend
+      trend[i] <- phi * lasttrend + beta * ladjust
     } else {
       level[i] <- lastlevel * lasttrend^phi + alpha * ladjust
-      trend[i] <- beta * (level[i] / lastlevel) + (1 - beta) * lasttrend^phi
+      trend[i] <- lasttrend^phi + beta * ladjust / lastlevel
     }
     # calculate season[i]
     season[i] <- lastseason + gamma * sadjust
@@ -390,7 +394,9 @@ zzhw <- function(
 #' @param alpha Value of smoothing parameter for the level. If `NULL`, it
 #' will be estimated.
 #' @param beta Value of smoothing parameter for the trend. If `NULL`, it
-#' will be estimated.
+#' will be estimated. This is the [ets()] parameter, which must not be greater
+#' than `alpha`. It is equal to `alpha * beta` in terms of the parameters of
+#' [stats::HoltWinters()].
 #' @param gamma Value of smoothing parameter for the seasonal component. If
 #' `NULL`, it will be estimated.
 #' @param phi Value of damping parameter if `damped = TRUE`. If `NULL`,
