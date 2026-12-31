@@ -138,6 +138,15 @@
   forecasts, replace `beta` with `alpha * beta`
   ([@numero-uno-jpn](https://github.com/numero-uno-jpn),
   [\#1359](https://github.com/robjhyndman/forecast/issues/1359)).
+- [`holt()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) and
+  [`hw()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) with
+  `initial = "simple"`, and
+  [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) for
+  very short series, no longer fail when rounding error puts an
+  estimated smoothing parameter just outside the unit interval.
+  Previously
+  [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) could
+  drop the seasonal or trend component as a result.
 
 ## forecast 9.1.0
 
