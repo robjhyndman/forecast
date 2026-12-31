@@ -125,7 +125,11 @@ hw(
 - beta:
 
   Value of smoothing parameter for the trend. If `NULL`, it will be
-  estimated.
+  estimated. This is the
+  [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md)
+  parameter, which must not be greater than `alpha`. It is equal to
+  `alpha * beta` in terms of the parameters of
+  [`stats::HoltWinters()`](https://rdrr.io/r/stats/HoltWinters.html).
 
 - phi:
 

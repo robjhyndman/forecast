@@ -179,7 +179,9 @@ Otherwise, the trend is (locally) linear.</p></dd>
 
 <dt id="arg-beta">beta<a class="anchor" aria-label="anchor" href="#arg-beta"></a></dt>
 <dd><p>Value of smoothing parameter for the trend. If <code>NULL</code>, it
-will be estimated.</p></dd>
+will be estimated. This is the <code><a href="ets.html">ets()</a></code> parameter, which must not be greater
+than <code>alpha</code>. It is equal to <code>alpha * beta</code> in terms of the parameters of
+<code><a href="https://rdrr.io/r/stats/HoltWinters.html" class="external-link">stats::HoltWinters()</a></code>.</p></dd>
 
 
 <dt id="arg-phi">phi<a class="anchor" aria-label="anchor" href="#arg-phi"></a></dt>

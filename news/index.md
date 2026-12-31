@@ -124,6 +124,20 @@
   [`residuals()`](https://rdrr.io/r/stats/residuals.html) were shorter
   than the stored series ([@sunsided](https://github.com/sunsided),
   [\#1345](https://github.com/robjhyndman/forecast/issues/1345)).
+- [`holt()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) and
+  [`hw()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) with
+  `initial = "simple"`, and
+  [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) for
+  very short series, now use the
+  [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) form
+  of `beta`, which must not be greater than `alpha`. Previously `beta`
+  was the parameter used by
+  [`HoltWinters()`](https://rdrr.io/r/stats/HoltWinters.html), so
+  supplied values had a different meaning from `initial = "optimal"`,
+  and prediction intervals were too wide. To reproduce earlier point
+  forecasts, replace `beta` with `alpha * beta`
+  ([@numero-uno-jpn](https://github.com/numero-uno-jpn),
+  [\#1359](https://github.com/robjhyndman/forecast/issues/1359)).
 
 ## forecast 9.1.0
 
