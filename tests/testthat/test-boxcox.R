@@ -105,3 +105,14 @@ test_that("InvBoxCox() bias adjustment is correct for negative values (#1360)", 
     )
   }
 })
+
+test_that("InvBoxCox() bias adjustment leaves zero unchanged", {
+  for (lambda in c(0.3, 0.5, 0.8, 1, 1.5)) {
+    x <- BoxCox(c(0, 2, NA), lambda)
+    expect_equal(InvBoxCox(x, lambda, biasadj = TRUE, fvar = 0.1)[1], 0)
+    expect_equal(
+      InvBoxCox(x, lambda, biasadj = TRUE, fvar = 0.1)[2:3],
+      InvBoxCox(x[2:3], lambda, biasadj = TRUE, fvar = 0.1)
+    )
+  }
+})
