@@ -147,6 +147,15 @@
   Previously
   [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) could
   drop the seasonal or trend component as a result.
+- [`InvBoxCox()`](https://pkg.robjhyndman.com/forecast/reference/BoxCox.md)
+  with `biasadj = TRUE` now gives correct results for negative
+  back-transformed values. Previously the adjustment had the wrong sign
+  or gave `NaN`, which also affected forecasts and fitted values
+  ([@numero-uno-jpn](https://github.com/numero-uno-jpn),
+  [\#1360](https://github.com/robjhyndman/forecast/issues/1360)).
+- [`InvBoxCox()`](https://pkg.robjhyndman.com/forecast/reference/BoxCox.md)
+  with `biasadj = TRUE` now returns 0 rather than `NaN` when the
+  back-transformed value is exactly zero.
 
 ## forecast 9.1.0
 
