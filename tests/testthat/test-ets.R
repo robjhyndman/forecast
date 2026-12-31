@@ -263,3 +263,12 @@ test_that("ets() with admissible bounds fits seasonal models without a trend", {
     expect_true(is.finite(fit$loglik))
   }
 })
+
+test_that("ets() uses nmse only for the amse criterion", {
+  fit_lik1 <- ets(USAccDeaths, model = "ANA", nmse = 1)
+  fit_lik3 <- ets(USAccDeaths, model = "ANA", nmse = 3)
+  expect_identical(fit_lik1$par, fit_lik3$par)
+  fit_amse1 <- ets(USAccDeaths, model = "ANA", opt.crit = "amse", nmse = 1)
+  fit_amse3 <- ets(USAccDeaths, model = "ANA", opt.crit = "amse", nmse = 3)
+  expect_gt(max(abs(fit_amse1$par - fit_amse3$par)), 1e-6)
+})

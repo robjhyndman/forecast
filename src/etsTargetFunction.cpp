@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstddef>
 #include <numeric>
+#include <utility>
 
 EtsTargetFunction::EtsTargetFunction(const std::vector<double> &p_y,
                                      int p_nstate,
@@ -172,8 +173,14 @@ static bool roots_within(std::vector<double> p, double radius) {
   for (std::size_t n = p.size() - 1; n > 0; n--) {
     const double k = p[n];
     if (!(std::fabs(k) < 1)) return false;
-    const std::vector<double> old(p);
-    for (std::size_t i = 1; i < n; i++) p[i] = (old[i] - k * old[n - i]) / (1 - k * k);
+    const double denom = 1 - k * k;
+    // Each pair depends only on itself and k, so it can be updated in place
+    for (std::size_t i = 1, j = n - 1; i <= j; i++, j--) {
+      const double left = p[i];
+      const double right = p[j];
+      p[i] = (left - k * right) / denom;
+      p[j] = (right - k * left) / denom;
+    }
   }
   return true;
 }
@@ -219,7 +226,7 @@ bool is_admissible(double alpha, double beta, double gamma, double phi, int m,
       p[m] = alpha + gamma - 1;
       p.pop_back();
     }
-    if (!roots_within(p, 1 + 1e-10)) return false;
+    if (!roots_within(std::move(p), 1 + 1e-10)) return false;
   }
 
   return true;
