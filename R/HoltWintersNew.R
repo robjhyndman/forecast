@@ -153,7 +153,12 @@ HoltWintersZZ <- function(
       upper = upper[which(select)],
       select = select
     )
-    if (sol$convergence || any(sol$par < 0 | sol$par > 1)) {
+    # L-BFGS-B can return values outside the bounds due to rounding error
+    sol$par <- pmin(
+      pmax(sol$par, lower[which(select)]),
+      upper[which(select)]
+    )
+    if (sol$convergence) {
       if (sol$convergence > 50) {
         if (warnings) {
           warning(sprintf("Optimization difficulties: %s.", sol$message))

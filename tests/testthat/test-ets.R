@@ -138,6 +138,14 @@ test_that("ets() fits simple models to very short series", {
   y <- ts(c(10, 12, 9, 14, 11, 13, 10, 15), frequency = 4)
   expect_identical(ets(y, model = "AAA")$method, "ETS(A,A,A)")
 
+  # Rounding error can put estimates on a boundary just outside it
+  withr::local_seed(1)
+  for (i in 1:100) {
+    fit <- ets(y * (1 + rnorm(8, sd = 1e-6)), model = "AAA")
+    expect_identical(fit$method, "ETS(A,A,A)")
+    expect_gte(fit$par[["gamma"]], 0)
+  }
+
   expect_snapshot(fit <- ets(ts(c(3, 5, 4, 6, 7)), damped = TRUE))
 })
 
