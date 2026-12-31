@@ -270,3 +270,30 @@ test_that("Arima() checks the class of model", {
   fit <- stats::arima(lh, order = c(1, 0, 0))
   expect_identical(coef(Arima(lh, model = fit)), coef(fit))
 })
+
+test_that("simulated prediction intervals of ARIMA models match simulate()", {
+  fits <- list(
+    Arima(lynx, order = c(2, 0, 1), lambda = 0),
+    Arima(WWWusage, order = c(1, 1, 1), include.drift = TRUE),
+    Arima(USAccDeaths, order = c(0, 1, 1), seasonal = c(0, 1, 1))
+  )
+  h <- 15
+  for (fit in fits) {
+    for (bootstrap in c(FALSE, TRUE)) {
+      withr::local_seed(1)
+      fc <- forecast(
+        fit,
+        h = h,
+        level = 80,
+        simulate = TRUE,
+        bootstrap = bootstrap,
+        npaths = 50
+      )
+      withr::local_seed(1)
+      sim <- replicate(50, simulate(fit, nsim = h, bootstrap = bootstrap))
+      limits <- apply(sim, 1, quantile, c(0.1, 0.9), type = 8)
+      expect_equal(c(fc$lower), limits[1, ], ignore_attr = TRUE)
+      expect_equal(c(fc$upper), limits[2, ], ignore_attr = TRUE)
+    }
+  }
+})
