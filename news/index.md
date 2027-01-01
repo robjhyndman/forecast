@@ -14,6 +14,8 @@
   parameters of seasonal models without a trend
   ([@saif06910](https://github.com/saif06910),
   [\#1353](https://github.com/robjhyndman/forecast/issues/1353)).
+- [`forecast.ets()`](https://pkg.robjhyndman.com/forecast/reference/forecast.ets.md)
+  is now much faster for additive seasonality with a long period.
 - [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) with
   `bounds = "admissible"` now considers seasonal models without a trend
   for quarterly data. Previously their starting values were wrongly
