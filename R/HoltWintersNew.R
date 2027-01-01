@@ -300,6 +300,8 @@ zzhw <- function(
     m <- round(m)
   }
 
+  x <- as.numeric(x)
+
   # initialise array of l, b, s
   n <- length(x)
   level <- trend <- season <- xfit <- numeric(n)
