@@ -169,6 +169,26 @@ test_that("forecast.ets() uses phi for damped multiplicative seasonal models", {
   expect_equal(forecast(fit, h = 12)$mean, recursive)
 })
 
+test_that("class1() gives the exact forecast mean and variance", {
+  h <- 10
+  phi <- 0.9
+  out <- class1(
+    h = h,
+    last.state = c(100, 2, 1, -3, 4, -2),
+    trendtype = "A",
+    seasontype = "A",
+    damped = TRUE,
+    m = 4,
+    sigma2 = 2,
+    par = c(alpha = 0.3, beta = 0.1, gamma = 0.2, phi = phi)
+  )
+  j <- seq_len(h)
+  phij <- cumsum(phi^j)
+  cj <- 0.3 + 0.1 * phij + 0.2 * (j %% 4 == 0)
+  expect_equal(out$mu, 100 + 2 * phij + rep_len(c(-2, 4, -3, 1), h))
+  expect_equal(out$var, 2 * (1 + cumsum(c(0, cj[-h]^2))))
+})
+
 test_that("class3() uses phi in the forecast variance", {
   out <- class3(
     h = 4,
