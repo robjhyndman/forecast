@@ -1,5 +1,6 @@
 # forecast (development version)
 
+* `dshw()`, and `ses()`, `holt()` and `hw()` with `initial = "simple"`, are now several times faster for longer series.
 * `ets()` is now more than twice as fast for monthly data, with a smaller gain for quarterly data. Very small changes in estimates occur for some short series, mostly because rounding error no longer rejects valid parameters of seasonal models without a trend (@saif06910, #1353).
 * `ets()` with `bounds = "admissible"` now considers seasonal models without a trend for quarterly data. Previously their starting values were wrongly rejected due to rounding error (#1353).
 * `ses()`, `holt()` and `hw()` with `initial = "simple"`, a Box-Cox transformation and `biasadj = TRUE` no longer return all-`NA` fitted values when some observations are missing (@CustomBooch, #1355).
