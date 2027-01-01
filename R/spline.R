@@ -133,15 +133,11 @@ spline_model <- function(
 
   # Get one-step predictors
   yfit <- e <- ts(rep(NA_real_, n))
-  if (n > 1000) {
-    warning("Series too long to compute training set fits and residuals.")
-  } else {
-    # z are the standardized one-step errors, and diag(R) their scale
-    R <- chol(mat$Omega)
-    z <- backsolve(R, y, transpose = TRUE)
-    e[-1] <- z[-1]
-    yfit[-1] <- y[-1] - diag(R)[-1] * z[-1]
-  }
+  # z are the standardized one-step errors, and diag(R) their scale
+  R <- chol(mat$Omega)
+  z <- backsolve(R, y, transpose = TRUE)
+  e[-1] <- z[-1]
+  yfit[-1] <- y[-1] - diag(R)[-1] * z[-1]
   # Compute sigma^2
   sigma2 <- mean(e^2, na.rm = TRUE)
   if (!is.null(lambda)) {
@@ -230,19 +226,19 @@ forecast.spline_model <- function(
     y <- object$y
   }
   # Compute matrices for optimal beta
-  mat <- spline.matrices(n, object$beta / n^3)
-  newmat <- spline.matrices(
+  mat <- spline.matrices(
     n,
     object$beta / n^3,
     n0 = h,
     compute_inverse = FALSE
   )
 
-  # Compute mean and var of forecasts
-  U <- newmat$Omega[seq_len(n), n + seq_len(h)]
-  Omega0 <- newmat$Omega[n + seq_len(h), n + seq_len(h)]
-  Yhat <- drop(t(U) %*% mat$inv.Omega %*% y)
-  sd <- sqrt(object$sigma2 * diag(Omega0 - t(U) %*% mat$inv.Omega %*% U))
+  # Compute mean and sd of forecasts
+  past <- seq_len(n)
+  R <- chol(mat$Omega)
+  z <- backsolve(R, y, k = n, transpose = TRUE)
+  Yhat <- drop(crossprod(R[past, -past, drop = FALSE], z))
+  sd <- sqrt(object$sigma2 * colSums(R[-past, -past, drop = FALSE]^2))
 
   # Compute prediction intervals.
   level <- get_conf_level(level, fan)
