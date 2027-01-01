@@ -186,12 +186,13 @@ dshw <- function(
   s <- s.start <- (mean(y[1:(2 * period2)]) - (period2 + 0.5) * t)
 
   ## In-sample fit
+  yvec <- as.numeric(y)
   for (i in seq_len(n)) {
     yhat[i] <- (s + t) * I[i] * w[i]
-    snew <- alpha * (y[i] / (I[i] * w[i])) + (1 - alpha) * (s + t)
+    snew <- alpha * (yvec[i] / (I[i] * w[i])) + (1 - alpha) * (s + t)
     tnew <- beta * (snew - s) + (1 - beta) * t
-    I[i + period1] <- gamma * (y[i] / (snew * w[i])) + (1 - gamma) * I[i]
-    w[i + period2] <- omega * (y[i] / (snew * I[i])) + (1 - omega) * w[i]
+    I[i + period1] <- gamma * (yvec[i] / (snew * w[i])) + (1 - gamma) * I[i]
+    w[i + period2] <- omega * (yvec[i] / (snew * I[i])) + (1 - omega) * w[i]
     s <- snew
     t <- tnew
   }

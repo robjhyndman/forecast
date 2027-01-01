@@ -66,3 +66,71 @@ test_that("innovation residuals of spline models are not affected by a shift", {
     tolerance = 1e-4
   )
 })
+
+test_that("spline_model() gives the exact one-step forecasts", {
+  y <- as.numeric(uspop)
+  n <- length(y)
+  fit <- spline_model(uspop)
+  Omega <- spline.matrices(n, fit$beta / n^3, compute_inverse = FALSE)$Omega
+  onestep <- vapply(
+    2:n,
+    function(i) {
+      past <- seq_len(i - 1)
+      w <- solve(Omega[past, past], Omega[past, i])
+      fc <- sum(w * y[past])
+      sd <- sqrt(Omega[i, i] - sum(w * Omega[past, i]))
+      c(fc, (y[i] - fc) / sd)
+    },
+    numeric(2)
+  )
+  expect_equal(as.numeric(fit$onestepf), c(NA, onestep[1, ]))
+  expect_equal(as.numeric(fit$residuals), c(NA, onestep[2, ]))
+})
+
+test_that("spline.loglik() gives the negative log-likelihood", {
+  y <- as.numeric(uspop)
+  n <- length(y)
+  for (beta in c(1, 1e3, 1e6)) {
+    Omega <- spline.matrices(n, beta / 1e6, compute_inverse = FALSE)$Omega
+    expect_equal(
+      spline.loglik(beta, y),
+      0.5 *
+        as.numeric(determinant(Omega)$modulus) +
+        0.5 * n * log(sum(y * solve(Omega, y)))
+    )
+  }
+})
+
+test_that("forecast.spline_model() gives the exact forecasts", {
+  y <- as.numeric(uspop)
+  n <- length(y)
+  fit <- spline_model(uspop)
+  for (h in c(1, 5)) {
+    fc <- forecast(fit, h = h, level = 95)
+    Omega <- spline.matrices(
+      n,
+      fit$beta / n^3,
+      n0 = h,
+      compute_inverse = FALSE
+    )$Omega
+    past <- seq_len(n)
+    U <- Omega[past, -past, drop = FALSE]
+    w <- solve(Omega[past, past], U)
+    sd <- sqrt(fit$sigma2 * (diag(Omega)[-past] - colSums(w * U)))
+    expect_equal(as.numeric(fc$mean), colSums(w * y))
+    expect_equal(as.numeric(fc$upper - fc$mean), qnorm(0.975) * sd)
+  }
+})
+
+test_that("forecast.spline_model() works for very smooth series", {
+  fit <- spline_model((-199:100)^2 / 10, method = "mle")
+  fc <- forecast(fit, h = 3)
+  expect_equal(as.numeric(fc$mean), (101:103)^2 / 10, tolerance = 0.01)
+  expect_all_true(is.finite(as.numeric(fc$upper)))
+})
+
+test_that("splinef() works for series longer than 1000 observations", {
+  fc <- splinef(sin(seq_len(1001) / 50) + cos(seq_len(1001)), h = 2)
+  expect_all_true(is.finite(residuals(fc)[-1]))
+  expect_all_true(is.finite(as.numeric(fc$upper)))
+})

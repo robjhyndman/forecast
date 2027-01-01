@@ -1,6 +1,8 @@
 # forecast (development version)
 
+* `dshw()`, and `ses()`, `holt()` and `hw()` with `initial = "simple"`, are now several times faster for longer series.
 * `ets()` is now more than twice as fast for monthly data, with a smaller gain for quarterly data. Very small changes in estimates occur for some short series, mostly because rounding error no longer rejects valid parameters of seasonal models without a trend (@saif06910, #1353).
+* `forecast.ets()` is now much faster for additive seasonality with a long period.
 * `ets()` with `bounds = "admissible"` now considers seasonal models without a trend for quarterly data. Previously their starting values were wrongly rejected due to rounding error (#1353).
 * `ses()`, `holt()` and `hw()` with `initial = "simple"`, a Box-Cox transformation and `biasadj = TRUE` no longer return all-`NA` fitted values when some observations are missing (@CustomBooch, #1355).
 * `CV()` now handles `tslm()` models with missing values. Previously it gave an error or used too many observations in the information criteria. The information criteria are also now correct for weighted `tslm()` models (@CustomBooch, #1356).
@@ -15,6 +17,8 @@
 * `residuals()` for `arfima()` models with `type = "response"` now supports multi-step residuals via `h`, which was previously ignored.
 * `residuals()` for `nnetar()` models with a Box-Cox transformation now returns a single series of innovation residuals, averaged over the fitted networks, instead of a matrix with one column per network. As a result, `checkresiduals()` no longer errors for these models, and their prediction intervals are narrower, consistent with models without a transformation.
 * `residuals()` for `spline_model()` models and their forecasts now has three types: `"innovation"` (standardized one-step forecast errors), `"response"` (observations minus one-step forecasts) and `"smooth"` (observations minus the fitted smoothing spline). Previously, the innovation residuals of models without a Box-Cox transformation, and all response residuals, were the smooth residuals.
+* `spline_model()` and `splinef()` are now much faster. Residuals and prediction intervals can change very slightly.
+* `spline_model()` and `splinef()` now return residuals and prediction intervals for series longer than 1000 observations.
 * `thetaf()` and `forecast.theta_model()` now scale the prediction intervals by the seasonal component when the seasonality is multiplicative. Previously the intervals were too wide in low seasons and too narrow in high seasons. The bias adjustment used when `biasadj = TRUE` is similarly corrected for both forecasts and fitted values (@numero-uno-jpn, #1357).
 * `is.constant()` now ignores missing values. As a result, `auto.arima()` gives correct forecasts for constant series and exact linear trends with missing values, rather than zero or flat forecasts, and `thetaf()` no longer errors for constant seasonal series with missing values (@numero-uno-jpn, #1358).
 * `auto.arima()` with `truncate` now stores the truncated series the model was fitted to. Previously it stored the full series, so drift forecasts did not continue from the end of the data and `fitted()` and `residuals()` were shorter than the stored series (@sunsided, #1345).

@@ -35,6 +35,13 @@ test_that("dshw() starts with the right trend", {
   expect_equal(fitted(fit), y)
 })
 
+test_that("dshw() reproduces an exact seasonal pattern", {
+  y <- msts(rep(c(10, 20, 30, 10), 15), c(4, 20))
+  fit <- dshw(y, alpha = 0.1, beta = 0.1, gamma = 0.1, omega = 0.1, phi = 0)
+  expect_equal(fitted(fit), y)
+  expect_equal(as.numeric(fit$mean), rep(c(10, 20, 30, 10), 10))
+})
+
 test_that("dshw() refit reuses lambda and biasadj unless supplied", {
   y <- msts(taylor[1:700], c(48, 336))
   fit <- dshw(y, lambda = 0, biasadj = TRUE)
