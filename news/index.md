@@ -2,6 +2,11 @@
 
 ## forecast (development version)
 
+- [`dshw()`](https://pkg.robjhyndman.com/forecast/reference/dshw.md),
+  and [`ses()`](https://pkg.robjhyndman.com/forecast/reference/ses.md),
+  [`holt()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) and
+  [`hw()`](https://pkg.robjhyndman.com/forecast/reference/ses.md) with
+  `initial = "simple"`, are now several times faster for longer series.
 - [`ets()`](https://pkg.robjhyndman.com/forecast/reference/ets.md) is
   now more than twice as fast for monthly data, with a smaller gain for
   quarterly data. Very small changes in estimates occur for some short
