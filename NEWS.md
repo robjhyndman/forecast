@@ -22,6 +22,7 @@
 * `holt()` and `hw()` with `initial = "simple"`, and `ets()` for very short series, no longer fail when rounding error puts an estimated smoothing parameter just outside the unit interval. Previously `ets()` could drop the seasonal or trend component as a result.
 * `InvBoxCox()` with `biasadj = TRUE` now gives correct results for negative back-transformed values. Previously the adjustment had the wrong sign or gave `NaN`, which also affected forecasts and fitted values (@numero-uno-jpn, #1360).
 * `InvBoxCox()` with `biasadj = TRUE` now returns 0 rather than `NaN` when the back-transformed value is exactly zero.
+* `dshw()` now uses the right initial trend. Previously one part of it had the wrong sign, and the other took part of the seasonal pattern as trend. Estimates and forecasts will change.
 
 # forecast 9.1.0
 
