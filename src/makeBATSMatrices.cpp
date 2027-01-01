@@ -4,10 +4,10 @@
 using namespace Rcpp;
 
 // [[Rcpp::export(rng = false)]]
-List makeBATSWMatrix(const Nullable<double> &smallPhi,
-                     const Nullable<IntegerVector> &sPeriods,
-                     const Nullable<NumericVector> &arCoefs,
-                     const Nullable<NumericVector> &maCoefs) {
+arma::mat makeBATSWMatrix(const Nullable<double> &smallPhi,
+                          const Nullable<IntegerVector> &sPeriods,
+                          const Nullable<NumericVector> &arCoefs,
+                          const Nullable<NumericVector> &maCoefs) {
   int adjustPhi = 0;
   int numCols = 1;
   int lengthSeasonal = 0;
@@ -66,7 +66,7 @@ List makeBATSWMatrix(const Nullable<double> &smallPhi,
     }
   }
 
-  return List::create(Named("w.transpose") = wTranspose);
+  return wTranspose;
 }
 
 // [[Rcpp::export(rng = false)]]

@@ -774,7 +774,7 @@ tbats.components <- function(x) {
     nseas <- length(x$seasonal.periods) # No. seasonal periods
     seas.states <- cbind(x$seed.states, x$x)[-(1:(1 + !is.null(x$beta))), ]
     seas.states <- seas.states[, -ncol(seas.states)]
-    w <- w$w.transpose[, -(1:(1 + !is.null(x$beta))), drop = FALSE]
+    w <- w[, -(1:(1 + !is.null(x$beta))), drop = FALSE]
     w <- w[, 1:tau, drop = FALSE]
     j <- cumsum(c(1, 2 * x$k.vector))
     for (i in seq_len(nseas)) {

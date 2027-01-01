@@ -297,13 +297,13 @@ fitSpecificTBATS <- function(
     ar.coefs = ar.coefs,
     ma.coefs = ma.coefs
   )
-  D <- F - g %*% w$w.transpose
+  D <- F - g %*% w
 
   ####
   # Set up environment
   opt.env <- new.env(parent = emptyenv())
   opt.env$F <- F
-  opt.env$w.transpose <- w$w.transpose
+  opt.env$w.transpose <- w
   opt.env$g <- g
   opt.env$gamma.bold <- gamma.bold
   opt.env$k.vector <- k.vector
@@ -340,8 +340,8 @@ fitSpecificTBATS <- function(
     )
     y.tilda <- opt.env$e
   }
-  w.tilda.transpose <- matrix(0, nrow = length(y), ncol = ncol(w$w.transpose))
-  w.tilda.transpose[1, ] <- w$w.transpose
+  w.tilda.transpose <- matrix(0, nrow = length(y), ncol = ncol(w))
+  w.tilda.transpose[1, ] <- w
   calcWTilda(wTildaTranspose = w.tilda.transpose, D = D)
   # Remove the AR() and MA() bits if they exist
   if (p != 0 || q != 0) {

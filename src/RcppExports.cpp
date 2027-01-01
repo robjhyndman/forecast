@@ -137,7 +137,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // makeBATSWMatrix
-List makeBATSWMatrix(const Nullable<double>& smallPhi, const Nullable<IntegerVector>& sPeriods, const Nullable<NumericVector>& arCoefs, const Nullable<NumericVector>& maCoefs);
+arma::mat makeBATSWMatrix(const Nullable<double>& smallPhi, const Nullable<IntegerVector>& sPeriods, const Nullable<NumericVector>& arCoefs, const Nullable<NumericVector>& maCoefs);
 RcppExport SEXP _forecast_makeBATSWMatrix(SEXP smallPhiSEXP, SEXP sPeriodsSEXP, SEXP arCoefsSEXP, SEXP maCoefsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -165,7 +165,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // makeTBATSWMatrix
-List makeTBATSWMatrix(const Nullable<double>& smallPhi, const Nullable<IntegerVector>& kVector, const Nullable<NumericVector>& arCoefs, const Nullable<NumericVector>& maCoefs, const Nullable<int>& tau);
+arma::mat makeTBATSWMatrix(const Nullable<double>& smallPhi, const Nullable<IntegerVector>& kVector, const Nullable<NumericVector>& arCoefs, const Nullable<NumericVector>& maCoefs, const Nullable<int>& tau);
 RcppExport SEXP _forecast_makeTBATSWMatrix(SEXP smallPhiSEXP, SEXP kVectorSEXP, SEXP arCoefsSEXP, SEXP maCoefsSEXP, SEXP tauSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;

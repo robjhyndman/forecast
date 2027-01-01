@@ -83,13 +83,13 @@ forecast.bats <- function(
   )
 
   # Do the forecast
-  y.forecast[1] <- w$w.transpose %*% object$x[, ncol(object$x)]
+  y.forecast[1] <- w %*% object$x[, ncol(object$x)]
   x[, 1] <- F %*% object$x[, ncol(object$x)] # + g$g %*% object$errors[length(object$errors)]
 
   if (h > 1) {
     for (t in 2:h) {
       x[, t] <- F %*% x[, t - 1]
-      y.forecast[t] <- w$w.transpose %*% x[, t - 1]
+      y.forecast[t] <- w %*% x[, t - 1]
     }
   }
   ## Make prediction intervals here
@@ -98,7 +98,7 @@ forecast.bats <- function(
   if (h > 1) {
     f.running.g <- g$g
     for (j in seq_len(h - 1)) {
-      c.j <- w$w.transpose %*% f.running.g
+      c.j <- w %*% f.running.g
       f.running.g <- F %*% f.running.g
       variance.multiplier[j + 1] <- variance.multiplier[j] + c.j^2
     }

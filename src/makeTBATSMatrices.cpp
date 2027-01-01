@@ -4,11 +4,11 @@
 using namespace Rcpp;
 
 // [[Rcpp::export(rng = false)]]
-List makeTBATSWMatrix(const Nullable<double> &smallPhi,
-                      const Nullable<IntegerVector> &kVector,
-                      const Nullable<NumericVector> &arCoefs,
-                      const Nullable<NumericVector> &maCoefs,
-                      const Nullable<int> &tau) {
+arma::mat makeTBATSWMatrix(const Nullable<double> &smallPhi,
+                           const Nullable<IntegerVector> &kVector,
+                           const Nullable<NumericVector> &arCoefs,
+                           const Nullable<NumericVector> &maCoefs,
+                           const Nullable<int> &tau) {
   int adjustPhi = 0;
   int numCols = 1;
   int tauVal = 0;
@@ -67,7 +67,7 @@ List makeTBATSWMatrix(const Nullable<double> &smallPhi,
     }
   }
 
-  return List::create(Named("w.transpose") = wTranspose);
+  return wTranspose;
 }
 
 // [[Rcpp::export(rng = false)]]
