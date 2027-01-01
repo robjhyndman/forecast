@@ -178,9 +178,9 @@ dshw <- function(
   wstart <- seasindex(y, period2)
   wstart <- wstart / rep(I, ratio)
   w <- wstart
-  x <- c(0, diff(y[1:period2]))
+  x <- diff(y[1:(period2 + 1)])
   t <- t.start <- mean(
-    ((y[1:period2] - y[(period2 + 1):(2 * period2)]) / period2) + x
+    ((y[(period2 + 1):(2 * period2)] - y[1:period2]) / period2) + x
   ) /
     2
   s <- s.start <- (mean(y[1:(2 * period2)]) - (period2 + 0.5) * t)
