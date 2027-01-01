@@ -1,14 +1,6 @@
 #include <vector>
 #include <string>
 
-extern "C" {
-
-void etscalc_internal(const double *y, int n, const double *x_init, double *states, int m,
-  int error, int trend, int season, double alpha, double beta, double gamma, double phi,
-  double *e, double *fits, double *lik, double *amse, int nmse);
-
-}
-
 bool is_admissible(double alpha, double beta, double gamma, double phi, int m,
   bool has_beta, bool has_gamma);
 

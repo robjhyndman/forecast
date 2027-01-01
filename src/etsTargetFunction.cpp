@@ -1,4 +1,5 @@
 #include "etsTargetFunction.h"
+#include "etscalc.h"
 
 #include <R.h>
 
