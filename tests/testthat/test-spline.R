@@ -66,3 +66,37 @@ test_that("innovation residuals of spline models are not affected by a shift", {
     tolerance = 1e-4
   )
 })
+
+test_that("spline_model() gives the exact one-step forecasts", {
+  y <- as.numeric(uspop)
+  n <- length(y)
+  fit <- spline_model(uspop)
+  Omega <- spline.matrices(n, fit$beta / n^3, compute_inverse = FALSE)$Omega
+  onestep <- vapply(
+    2:n,
+    function(i) {
+      past <- seq_len(i - 1)
+      w <- solve(Omega[past, past], Omega[past, i])
+      fc <- sum(w * y[past])
+      sd <- sqrt(Omega[i, i] - sum(w * Omega[past, i]))
+      c(fc, (y[i] - fc) / sd)
+    },
+    numeric(2)
+  )
+  expect_equal(as.numeric(fit$onestepf), c(NA, onestep[1, ]))
+  expect_equal(as.numeric(fit$residuals), c(NA, onestep[2, ]))
+})
+
+test_that("spline.loglik() gives the negative log-likelihood", {
+  y <- as.numeric(uspop)
+  n <- length(y)
+  for (beta in c(1, 1e3, 1e6)) {
+    Omega <- spline.matrices(n, beta / 1e6, compute_inverse = FALSE)$Omega
+    expect_equal(
+      spline.loglik(beta, y),
+      0.5 *
+        as.numeric(determinant(Omega)$modulus) +
+        0.5 * n * log(sum(y * solve(Omega, y)))
+    )
+  }
+})

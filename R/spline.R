@@ -24,33 +24,23 @@ spline.matrices <- function(
   beta,
   cc = 1e2,
   n0 = 0,
-  compute_inverse = TRUE,
-  compute_P = TRUE
+  compute_inverse = TRUE
 ) {
-  if (!compute_inverse) {
-    compute_P <- FALSE
-  }
   nn <- n + n0
   Sigma <- make.Sigma(n, n0)
   s <- cbind(rep(1, nn), seq_len(nn) / n)
   Omega <- cc * s %*% t(s) + Sigma / beta + diag(nn)
-  maxO <- max(Omega)
   if (compute_inverse) {
+    maxO <- max(Omega)
     inv.Omega <- solve(Omega / maxO, tol = 1e-10) / maxO
   } else {
     inv.Omega <- NULL
-  }
-  if (compute_P) {
-    P <- chol(inv.Omega)
-  } else {
-    P <- NULL
   }
   list(
     s = s,
     Sigma = Sigma,
     Omega = Omega,
-    inv.Omega = inv.Omega,
-    P = P
+    inv.Omega = inv.Omega
   )
 }
 
@@ -59,9 +49,10 @@ spline.matrices <- function(
 # beta multiplied by 1e6 to avoid numerical difficulties in optimization
 spline.loglik <- function(beta, y, cc = 1e2) {
   n <- length(y)
-  mat <- spline.matrices(n, beta / 1e6, cc = cc)
-  y.star <- mat$P %*% matrix(y)
-  -sum(log(diag(mat$P))) + 0.5 * n * log(sum(y.star^2))
+  mat <- spline.matrices(n, beta / 1e6, cc = cc, compute_inverse = FALSE)
+  R <- chol(mat$Omega)
+  y.star <- backsolve(R, y, transpose = TRUE)
+  sum(log(diag(R))) + 0.5 * n * log(sum(y.star^2))
 }
 
 # Spline forecasting model
@@ -139,22 +130,17 @@ spline_model <- function(
 
   # Compute matrices for optimal beta
   mat <- spline.matrices(n, beta.est, compute_inverse = FALSE)
-  maxO <- max(mat$Omega)
 
   # Get one-step predictors
   yfit <- e <- ts(rep(NA_real_, n))
   if (n > 1000) {
     warning("Series too long to compute training set fits and residuals.")
   } else {
-    # This is probably grossly inefficient but I can't think of a better way
-    for (i in seq_len(n - 1)) {
-      idx <- seq_len(i)
-      U <- mat$Omega[seq_len(i), i + 1]
-      Oinv <- solve(mat$Omega[idx, idx] / maxO, tol = 1e-10) / maxO
-      yfit[i + 1] <- t(U) %*% Oinv %*% y[idx]
-      sd <- sqrt(mat$Omega[i + 1, i + 1] - t(U) %*% Oinv %*% U)
-      e[i + 1] <- (y[i + 1] - yfit[i + 1]) / sd
-    }
+    # z are the standardized one-step errors, and diag(R) their scale
+    R <- chol(mat$Omega)
+    z <- backsolve(R, y, transpose = TRUE)
+    e[-1] <- z[-1]
+    yfit[-1] <- y[-1] - diag(R)[-1] * z[-1]
   }
   # Compute sigma^2
   sigma2 <- mean(e^2, na.rm = TRUE)
@@ -244,7 +230,7 @@ forecast.spline_model <- function(
     y <- object$y
   }
   # Compute matrices for optimal beta
-  mat <- spline.matrices(n, object$beta / n^3, compute_P = FALSE)
+  mat <- spline.matrices(n, object$beta / n^3)
   newmat <- spline.matrices(
     n,
     object$beta / n^3,
@@ -402,7 +388,7 @@ simulate.spline_model <- function(
   }
   y <- c(y, rep(NA_real_, nsim))
   for (i in nhistory + seq_len(nsim) - 1) {
-    mat <- spline.matrices(i, object$beta / i^3, compute_P = FALSE)
+    mat <- spline.matrices(i, object$beta / i^3)
     newmat <- spline.matrices(
       i,
       object$beta / i^3,
