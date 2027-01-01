@@ -240,20 +240,20 @@ class1 <- function(
     G[p - m + 1, 1] <- par["gamma"]
   }
   mu <- numeric(h)
-  Fj <- diag(p)
+  HFj <- H
   cj <- numeric(h - 1)
   if (h > 1) {
     for (i in seq_len(h - 1)) {
-      mu[i] <- H %*% Fj %*% last.state
-      cj[i] <- H %*% Fj %*% G
-      Fj <- Fj %*% F
+      mu[i] <- HFj %*% last.state
+      cj[i] <- HFj %*% G
+      HFj <- HFj %*% F
     }
     cj2 <- cumsum(cj^2)
     var <- sigma2 * c(1, 1 + cj2)
   } else {
     var <- sigma2
   }
-  mu[h] <- H %*% Fj %*% last.state
+  mu[h] <- HFj %*% last.state
 
   list(mu = mu, var = var, cj = cj)
 }
