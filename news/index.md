@@ -103,6 +103,16 @@
   fitted smoothing spline). Previously, the innovation residuals of
   models without a Box-Cox transformation, and all response residuals,
   were the smooth residuals.
+- [`spline_model()`](https://pkg.robjhyndman.com/forecast/reference/spline_model.md)
+  and
+  [`splinef()`](https://pkg.robjhyndman.com/forecast/reference/forecast.spline_model.md)
+  are now much faster. Residuals and prediction intervals can change
+  very slightly.
+- [`spline_model()`](https://pkg.robjhyndman.com/forecast/reference/spline_model.md)
+  and
+  [`splinef()`](https://pkg.robjhyndman.com/forecast/reference/forecast.spline_model.md)
+  now return residuals and prediction intervals for series longer than
+  1000 observations.
 - [`thetaf()`](https://pkg.robjhyndman.com/forecast/reference/forecast.theta_model.md)
   and
   [`forecast.theta_model()`](https://pkg.robjhyndman.com/forecast/reference/forecast.theta_model.md)
