@@ -98,7 +98,7 @@ forecast.tbats <- function(
   )
 
   # Do the forecast
-  y.forecast[1] <- w$w.transpose %*% object$x[, ncol(object$x)]
+  y.forecast[1] <- w %*% object$x[, ncol(object$x)]
   x[, 1] <- F %*% object$x[, ncol(object$x)] # + g %*% object$errors[length(object$errors)]
 
   variance.multiplier <- numeric(h)
@@ -107,8 +107,8 @@ forecast.tbats <- function(
     f.running.g <- g
     for (t in 2L:h) {
       x[, t] <- F %*% x[, t - 1]
-      y.forecast[t] <- w$w.transpose %*% x[, t - 1]
-      c.j <- w$w.transpose %*% f.running.g
+      y.forecast[t] <- w %*% x[, t - 1]
+      c.j <- w %*% f.running.g
       f.running.g <- F %*% f.running.g
       variance.multiplier[t] <- variance.multiplier[t - 1] + c.j^2
     }

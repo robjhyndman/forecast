@@ -229,7 +229,7 @@ fitSpecificBATS <- function(
     ar.coefs = ar.coefs,
     ma.coefs = ma.coefs
   )
-  D <- F - g$g %*% w$w.transpose
+  D <- F - g$g %*% w
 
   ## Set up matrices to find the seed states
   if (use.box.cox) {
@@ -239,8 +239,8 @@ fitSpecificBATS <- function(
   } else {
     y.tilda <- calcModel(y, x.nought, F, g$g, w)$e
   }
-  w.tilda.transpose <- matrix(0, nrow = length(y), ncol = ncol(w$w.transpose))
-  w.tilda.transpose[1, ] <- w$w.transpose
+  w.tilda.transpose <- matrix(0, nrow = length(y), ncol = ncol(w))
+  w.tilda.transpose[1, ] <- w
   calcWTilda(wTildaTranspose = w.tilda.transpose, D = D)
   ## If there is a seasonal component in the model, then the follow adjustment need to be made so that the seed states can be found
   if (!is.null(seasonal.periods)) {
@@ -284,7 +284,7 @@ fitSpecificBATS <- function(
   # Set up environment
   opt.env <- new.env(parent = emptyenv())
   opt.env$F <- F
-  opt.env$w.transpose <- w$w.transpose
+  opt.env$w.transpose <- w
   opt.env$g <- g$g
   opt.env$gamma.bold.matrix <- g$gamma.bold.matrix
   opt.env$y <- matrix(y, nrow = 1, ncol = length(y))
@@ -486,7 +486,7 @@ calcModel <- function(y, x.nought, F, g, w) {
   x <- matrix(0, nrow = length(x.nought), ncol = length.ts)
   y.hat <- matrix(0, nrow = 1, ncol = length.ts)
   e <- matrix(0, nrow = 1, ncol = length.ts)
-  y.hat[, 1] <- w$w.transpose %*% x.nought
+  y.hat[, 1] <- w %*% x.nought
   e[, 1] <- y[1] - y.hat[, 1]
   x[, 1] <- F %*% x.nought + g %*% e[, 1]
   y <- matrix(y, nrow = 1, ncol = length.ts)
@@ -494,7 +494,7 @@ calcModel <- function(y, x.nought, F, g, w) {
   calcBATS(
     y = y,
     yHat = y.hat,
-    wTranspose = w$w.transpose,
+    wTranspose = w,
     F = F,
     x = x,
     g = g,
