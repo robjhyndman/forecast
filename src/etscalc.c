@@ -3,6 +3,8 @@
 #include <R.h>
 #include <Rinternals.h>
 
+#include "etscalc.h"
+
 #define NONE 0
 #define ADD 1
 #define MULT 2
@@ -26,9 +28,6 @@ static void forecast(double l, double b, const double *s, int m, int trend,
 static void update(double oldl, double *l, double oldb, double *b,
   const double *olds, double *s, int m, int trend, int season,
   double alpha, double beta, double gamma, double phi, double y);
-void etscalc_internal(const double *y, int n, const double *x_init, double *states, int m,
-  int error, int trend, int season, double alpha, double beta, double gamma, double phi,
-  double *e, double *fits, double *lik, double *amse, int nmse);
 
 // ******************************************************************
 
