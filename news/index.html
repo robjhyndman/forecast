@@ -103,6 +103,8 @@
 <code><a href="../reference/BoxCox.html">InvBoxCox()</a></code> with <code>biasadj = TRUE</code> now gives correct results for negative back-transformed values. Previously the adjustment had the wrong sign or gave <code>NaN</code>, which also affected forecasts and fitted values (<a href="https://github.com/numero-uno-jpn" class="external-link">@numero-uno-jpn</a>, <a href="https://github.com/robjhyndman/forecast/issues/1360" class="external-link">#1360</a>).</li>
 <li>
 <code><a href="../reference/BoxCox.html">InvBoxCox()</a></code> with <code>biasadj = TRUE</code> now returns 0 rather than <code>NaN</code> when the back-transformed value is exactly zero.</li>
+<li>
+<code><a href="../reference/dshw.html">dshw()</a></code> now corrects the initial trend. Estimates and forecasts will change (<a href="https://github.com/SpiliosDimakopoulos" class="external-link">@SpiliosDimakopoulos</a>, <a href="https://github.com/robjhyndman/forecast/issues/1366" class="external-link">#1366</a>).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="9.1.0" id="forecast-910">forecast 9.1.0<a class="anchor" aria-label="anchor" href="#forecast-910"></a></h2><p class="text-muted">CRAN release: 2026-12-10</p>

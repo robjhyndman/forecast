@@ -179,6 +179,10 @@
 - [`InvBoxCox()`](https://pkg.robjhyndman.com/forecast/reference/BoxCox.md)
   with `biasadj = TRUE` now returns 0 rather than `NaN` when the
   back-transformed value is exactly zero.
+- [`dshw()`](https://pkg.robjhyndman.com/forecast/reference/dshw.md) now
+  corrects the initial trend. Estimates and forecasts will change
+  ([@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos),
+  [\#1366](https://github.com/robjhyndman/forecast/issues/1366)).
 
 ## forecast 9.1.0
 
