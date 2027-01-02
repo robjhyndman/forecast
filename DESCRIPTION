@@ -49,12 +49,22 @@ Authors@R: c(
   person("Slava", "Razbash", role = "aut"),
   person("Earo", "Wang", role = "aut", comment = c(ORCID = "0000-0001-6448-5260")),
   person("Farah", "Yasmeen", role = "aut", comment = c(ORCID = "0000-0002-1479-5401")),
+  person("Sumit", "Chaturvedi", role = "ctb"),
+  person("Michael", "Chirico", role = "ctb"),
+  person("Spilios", "Dimakopoulos", role = "ctb"),
+  person("Joran", "Elias", role = "ctb"),
+  person("Gary", "Foreman", role = "ctb"),
   person("Azul", "Garza", role = "ctb"),
   person("Daniele", "Girolimetto", role = "ctb"),
+  person("Markus", "Mayer", role = "ctb"),
+  person("Eamon", "O'Dea", role = "ctb"),
   person("R Core Team", role = c("ctb", "cph")),
+  person("Emil", "Rehnberg", role = "ctb"),
   person("Daniel", "Reid", role = "ctb"),
   person("David", "Shaub", role = "ctb"),
+  person("Chen-Yang", "Su", role = "ctb"),
   person("Yuan", "Tang", role = "ctb", comment = c(ORCID = "0000-0001-5243-233X")),
+  person("Saif", "Ullah", role = "ctb"),
   person("Xiaoqian", "Wang", role = "ctb"),
   person("Zhenyu", "Zhou", role = "ctb")
   )
@@ -64,5 +74,5 @@ URL: https://pkg.robjhyndman.com/forecast/, https://github.com/robjhyndman/forec
 VignetteBuilder: knitr
 Encoding: UTF-8
 Config/roxygen2/markdown: TRUE
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3

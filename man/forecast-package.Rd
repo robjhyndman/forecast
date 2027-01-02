@@ -39,12 +39,22 @@ Authors:
 
 Other contributors:
 \itemize{
+  \item Sumit Chaturvedi [contributor]
+  \item Michael Chirico [contributor]
+  \item Spilios Dimakopoulos [contributor]
+  \item Joran Elias [contributor]
+  \item Gary Foreman [contributor]
   \item Azul Garza [contributor]
   \item Daniele Girolimetto [contributor]
+  \item Markus Mayer [contributor]
+  \item Eamon O'Dea [contributor]
   \item R Core Team [contributor, copyright holder]
+  \item Emil Rehnberg [contributor]
   \item Daniel Reid [contributor]
   \item David Shaub [contributor]
+  \item Chen-Yang Su [contributor]
   \item Yuan Tang (\href{https://orcid.org/0000-0001-5243-233X}{ORCID}) [contributor]
+  \item Saif Ullah [contributor]
   \item Xiaoqian Wang [contributor]
   \item Zhenyu Zhou [contributor]
 }
