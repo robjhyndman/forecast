@@ -48,18 +48,38 @@ Authors:
 
 Other contributors:
 
+- Sumit Chaturvedi \[contributor\]
+
+- Michael Chirico \[contributor\]
+
+- Spilios Dimakopoulos \[contributor\]
+
+- Joran Elias \[contributor\]
+
+- Gary Foreman \[contributor\]
+
 - Azul Garza \[contributor\]
 
 - Daniele Girolimetto \[contributor\]
 
+- Markus Mayer \[contributor\]
+
+- Eamon O'Dea \[contributor\]
+
 - R Core Team \[contributor, copyright holder\]
+
+- Emil Rehnberg \[contributor\]
 
 - Daniel Reid \[contributor\]
 
 - David Shaub \[contributor\]
 
+- Chen-Yang Su \[contributor\]
+
 - Yuan Tang ([ORCID](https://orcid.org/0000-0001-5243-233X))
   \[contributor\]
+
+- Saif Ullah \[contributor\]
 
 - Xiaoqian Wang \[contributor\]
 

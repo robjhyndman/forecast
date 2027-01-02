@@ -34,18 +34,38 @@
 
 - **Farah Yasmeen**. Author. [](https://orcid.org/0000-0002-1479-5401)
 
+- **Sumit Chaturvedi**. Contributor.
+
+- **Michael Chirico**. Contributor.
+
+- **Spilios Dimakopoulos**. Contributor.
+
+- **Joran Elias**. Contributor.
+
+- **Gary Foreman**. Contributor.
+
 - **Azul Garza**. Contributor.
 
 - **Daniele Girolimetto**. Contributor.
 
+- **Markus Mayer**. Contributor.
+
+- **Eamon O'Dea**. Contributor.
+
 - **R Core Team**. Contributor, copyright holder.
+
+- **Emil Rehnberg**. Contributor.
 
 - **Daniel Reid**. Contributor.
 
 - **David Shaub**. Contributor.
 
+- **Chen-Yang Su**. Contributor.
+
 - **[Yuan Tang](https://terrytangyuan.github.io/about/)**. Contributor.
   [](https://orcid.org/0000-0001-5243-233X)
+
+- **Saif Ullah**. Contributor.
 
 - **Xiaoqian Wang**. Contributor.
 
